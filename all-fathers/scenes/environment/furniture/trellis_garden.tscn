@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/trellis_garden.res" id="1_466cb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ordsc"]
+size = Vector3(3, 0.3, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0t52e"]
+size = Vector3(0.25, 0.3, 0.25)
+
+[node name="TrellisGarden" type="StaticBody3D" unique_id=1429667352]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1429166790]
+mesh = ExtResource("1_466cb")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1323934402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_ordsc")
+
+[node name="Collision1" type="CollisionShape3D" parent="." unique_id=338837724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.15, 0.45)
+shape = SubResource("BoxShape3D_0t52e")

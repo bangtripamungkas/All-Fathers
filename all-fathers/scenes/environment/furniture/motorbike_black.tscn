@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/motorbike_black.res" id="1_8wfs0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ee8kj"]
+size = Vector3(0.6, 1.1, 1.85)
+
+[node name="MotorbikeBlack" type="StaticBody3D" unique_id=705913869]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1575576790]
+mesh = ExtResource("1_8wfs0")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1235978214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_ee8kj")

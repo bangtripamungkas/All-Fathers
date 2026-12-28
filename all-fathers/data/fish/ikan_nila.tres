@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_data.gd" id="1_fish_data"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fish/ikan_nila_realistic.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_fish_data")
+id = &"ikan_nila"
+display_name = "Nile Tilapia"
+local_name = "Ikan Nila"
+description = "The most common fish in Indonesian lakes and ponds. Tasty fried with sambal - Ibu will be pleased."
+rarity = 0
+difficulty = 0.25
+min_size_cm = 12.0
+max_size_cm = 45.0
+spawn_weight = 85.0
+prefers_deep_water = false
+model_scene = ExtResource("2_model")
+model_length_cm = 30.0
+population = 9
+cruise_speed = 0.32
+burst_speed = 1.5
+acceleration = 1.0
+turn_rate_degrees = 160.0
+tail_beat_frequency = 2.6
+schooling = 0.35
+swim_height = Vector2(0.25, 1.3)
+detection_radius = 4.5
+interest_chance = 0.65
+bite_chance = 0.5
+inspect_time = Vector2(1.2, 3.0)
+hesitation_chance = 0.55
+max_inspections = 3
+ignore_cooldown = 10.0
+catchable = true
+size_class_limits_cm = PackedFloat32Array(16, 22, 29, 35, 40)
+size_class_weights = PackedFloat32Array(14, 28, 30, 17, 8, 3)
+size_strength_bonus = Vector2(-0.12, 0.18)
+girth_growth = 0.35
+activity_by_period = PackedFloat32Array(1.3, 0.9, 1.15, 0.35)
+shape_change = 0.8
+weight_a = 0.0158
+weight_b = 3.0
+moving_bait_interest = 0.75
+snatch_chance = 0.09
+jump_tendency = 0.55
+jump_height = Vector2(0.25, 0.75)
+caution = 66.0
+bait_type_appeal = PackedFloat32Array(6, 8, 2, -4, -2)
+scientific_name = "Oreochromis niloticus"
+family = "Cichlid"
+habitat = "Lakes and ponds, near plants and shallows"
+habitat_tags = PackedStringArray("still_water", "shallows", "vegetation")
+preferred_depth = Vector2(0.5, 2.5)
+depth_affinity = 0.35
+fight_style = 0

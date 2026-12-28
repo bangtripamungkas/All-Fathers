@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_data.gd" id="1_fish_data"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fish/ikan_wader.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_fish_data")
+id = &"ikan_wader"
+display_name = "Wader Minnow"
+local_name = "Ikan Wader"
+description = "Small silver fish that dart around in schools. A pinch of bread on a small hook will fool one - a big hook just bounces off its tiny mouth."
+rarity = 0
+difficulty = 0.04
+min_size_cm = 5.0
+max_size_cm = 14.0
+spawn_weight = 20.0
+prefers_deep_water = false
+model_scene = ExtResource("2_model")
+model_length_cm = 8.0
+population = 14
+cruise_speed = 0.45
+burst_speed = 2.2
+acceleration = 2.5
+turn_rate_degrees = 260.0
+tail_beat_frequency = 5.0
+schooling = 0.9
+swim_height = Vector2(0.5, 1.7)
+detection_radius = 2.5
+interest_chance = 0.5
+bite_chance = 0.5
+inspect_time = Vector2(0.3, 0.8)
+hesitation_chance = 0.35
+max_inspections = 2
+ignore_cooldown = 5.0
+catchable = true
+size_class_limits_cm = PackedFloat32Array(6.5, 8, 10, 11.5, 13)
+size_class_weights = PackedFloat32Array(10, 25, 35, 18, 9, 3)
+girth_growth = 0.2
+activity_by_period = PackedFloat32Array(1.2, 1.0, 0.9, 0.3)
+shape_change = 0.5
+weight_a = 0.0095
+weight_b = 3.05
+jump_tendency = 0.35
+jump_height = Vector2(0.15, 0.3)
+moving_bait_interest = 0.8
+snatch_chance = 0.35
+caution = 54.0
+bait_type_appeal = PackedFloat32Array(6, 9, 5, -10, -10)
+scientific_name = "Rasbora argyrotaenia"
+family = "Minnow (rasbora)"
+habitat = "Clear streams and the edges of lakes, in schools"
+habitat_tags = PackedStringArray("river", "shallows", "current")
+preferred_depth = Vector2(0.3, 1.6)
+depth_affinity = 0.5
+fight_style = 4
+fight_stamina = 0.6
+run_length = 0.5
+turn_frequency = 1.8
+run_speed = 1.2

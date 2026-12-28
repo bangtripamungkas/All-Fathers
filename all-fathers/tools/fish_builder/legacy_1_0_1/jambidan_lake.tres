@@ -1,0 +1,164 @@
+[gd_resource type="Resource" script_class="FishingLocation" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/location/fishing_location.gd" id="1_loc"]
+[ext_resource type="Script" path="res://scripts/fishing/location/water_depth_profile.gd" id="2_depth"]
+[ext_resource type="Script" path="res://scripts/fishing/location/location_fish.gd" id="3_fish"]
+[ext_resource type="Script" path="res://scripts/fishing/location/fishing_hotspot.gd" id="4_hotspot"]
+[ext_resource type="PackedScene" path="res://scenes/locations/jambidan_lake/jambidan_lake_environment.tscn" id="5_env"]
+[ext_resource type="Resource" path="res://data/fish/ikan_nila.tres" id="6_nila"]
+[ext_resource type="Resource" path="res://data/fish/lapisbaja_purba.tres" id="7_purba"]
+[ext_resource type="Resource" path="res://data/fish/ikan_wader.tres" id="8_wader"]
+[ext_resource type="Resource" path="res://data/fish/ikan_mujair.tres" id="f101_ikan_mujair"]
+[ext_resource type="Resource" path="res://data/fish/ikan_tawes.tres" id="f101_ikan_tawes"]
+[ext_resource type="Resource" path="res://data/fish/ikan_mas.tres" id="f101_ikan_mas"]
+[ext_resource type="Resource" path="res://data/fish/ikan_lele.tres" id="f101_ikan_lele"]
+[ext_resource type="Resource" path="res://data/fish/ikan_gabus.tres" id="f101_ikan_gabus"]
+[ext_resource type="Resource" path="res://data/fish/ikan_gurame.tres" id="f101_ikan_gurame"]
+[ext_resource type="Resource" path="res://data/fish/ikan_patin.tres" id="f101_ikan_patin"]
+[ext_resource type="Texture2D" path="res://assets/ui/locations/jambidan_lake_preview.jpg" id="p101_preview"]
+
+[sub_resource type="Resource" id="Depth_jambidan"]
+script = ExtResource("2_depth")
+area_min = Vector2(-18, -44)
+area_max = Vector2(18, 4)
+cell_size = 0.6
+shallow_depth = 1.55
+deep_depth = 2.9
+shallow_z = 1.0
+deep_z = -24.0
+noise_amplitude = 0.38
+detail_amplitude = 0.05
+min_depth = 1.2
+bed_floor = -3.02
+edge_blend = 4.0
+random_seed = 11
+deep_zone = Vector2(-1000, -13)
+
+[sub_resource type="Resource" id="Fish_nila"]
+script = ExtResource("3_fish")
+fish = ExtResource("6_nila")
+spawn_weight = 85.0
+
+[sub_resource type="Resource" id="Fish_purba"]
+script = ExtResource("3_fish")
+fish = ExtResource("7_purba")
+spawn_weight = 6.0
+
+[sub_resource type="Resource" id="Fish_wader"]
+script = ExtResource("3_fish")
+fish = ExtResource("8_wader")
+spawn_weight = 8.0
+
+[sub_resource type="Resource" id="Fish_mujair"]
+script = ExtResource("3_fish")
+fish = ExtResource("f101_ikan_mujair")
+spawn_weight = 55
+use_species_depth = true
+
+[sub_resource type="Resource" id="Fish_tawes"]
+script = ExtResource("3_fish")
+fish = ExtResource("f101_ikan_tawes")
+spawn_weight = 30
+population_multiplier = 0.8
+use_species_depth = true
+
+[sub_resource type="Resource" id="Fish_mas"]
+script = ExtResource("3_fish")
+fish = ExtResource("f101_ikan_mas")
+spawn_weight = 26
+use_species_depth = true
+
+[sub_resource type="Resource" id="Fish_lele"]
+script = ExtResource("3_fish")
+fish = ExtResource("f101_ikan_lele")
+spawn_weight = 26
+use_species_depth = true
+
+[sub_resource type="Resource" id="Fish_gabus"]
+script = ExtResource("3_fish")
+fish = ExtResource("f101_ikan_gabus")
+spawn_weight = 14
+use_species_depth = true
+
+[sub_resource type="Resource" id="Fish_gurame"]
+script = ExtResource("3_fish")
+fish = ExtResource("f101_ikan_gurame")
+spawn_weight = 12
+use_species_depth = true
+
+[sub_resource type="Resource" id="Fish_patin"]
+script = ExtResource("3_fish")
+fish = ExtResource("f101_ikan_patin")
+spawn_weight = 9
+use_species_depth = true
+
+[sub_resource type="Resource" id="Hotspot_lily"]
+script = ExtResource("4_hotspot")
+hotspot_id = &"lily_pads"
+display_name = "Lily Pad Shade"
+description = "Tilapia graze under the lily pads east of the jetty, most of all in the morning; gourami nibble the leaves and snakeheads lie in ambush below."
+center = Vector2(7, -3)
+radius = 4.5
+species_multipliers = Dictionary[StringName, float]({
+&"ikan_nila": 1.5,
+&"ikan_gabus": 1.9,
+&"ikan_gurame": 1.7,
+&"ikan_mujair": 1.3,
+&"ikan_lele": 1.2,
+&"ikan_patin": 0.5,
+&"lapisbaja_purba": 0.5
+})
+appeal_points = 4.0
+attraction = 0.2
+gather_bonus = 0.1
+activity_by_period = PackedFloat32Array(1.3, 1.2, 1, 0.6)
+cues = 5
+cue_rate = 1.0
+
+[sub_resource type="Resource" id="Hotspot_edge"]
+script = ExtResource("4_hotspot")
+hotspot_id = &"deep_edge"
+display_name = "Deep Edge"
+description = "Where the slope meets the deep basin. Patin and carp patrol here, and the old armoured ones cruise after dark."
+center = Vector2(-4, -21)
+radius = 6.0
+species_multipliers = Dictionary[StringName, float]({
+&"ikan_nila": 0.85,
+&"ikan_patin": 1.8,
+&"ikan_mas": 1.3,
+&"ikan_lele": 1.2,
+&"ikan_tawes": 0.7,
+&"ikan_gabus": 0.6,
+&"lapisbaja_purba": 1.6
+})
+appeal_points = 3.0
+attraction = 0.25
+gather_bonus = 0.1
+size_class_bias = PackedFloat32Array(0.7, 0.8, 1, 1.2, 1.35, 1.5)
+activity_by_period = PackedFloat32Array(0.7, 0.8, 1.2, 1.4)
+cues = 10
+cue_rate = 0.8
+
+[resource]
+script = ExtResource("1_loc")
+location_id = &"jambidan_lake"
+display_name = "Jambidan Lake"
+local_name = "Danau Jambidan"
+description = "A calm, murky lake below the volcano, with a wooden jetty, lily pads and reed beds. Tilapia everywhere, carp and catfish on the soft bottom, snakeheads in the weeds; the big ones keep to the deep basin."
+environment_type = 0
+environment_scene = ExtResource("5_env")
+preview_image = ExtResource("p101_preview")
+water_depth_profile = SubResource("Depth_jambidan")
+water_clarity = 0.5
+water_temperature = 29.0
+water_current_strength = 0.0
+available_fish = Array[ExtResource("3_fish")]([SubResource("Fish_nila"), SubResource("Fish_purba"), SubResource("Fish_wader"), SubResource("Fish_mujair"), SubResource("Fish_tawes"), SubResource("Fish_mas"), SubResource("Fish_lele"), SubResource("Fish_gabus"), SubResource("Fish_gurame"), SubResource("Fish_patin")])
+time_modifiers = PackedFloat32Array(1, 1, 1, 1)
+deep_bias_by_cast_distance = true
+hotspot_definitions = Array[ExtResource("4_hotspot")]([SubResource("Hotspot_lily"), SubResource("Hotspot_edge")])
+swim_area_min = Vector2(-14, -38)
+swim_area_max = Vector2(14, -2)
+fishing_area_min = Vector2(-13, -36)
+fishing_area_max = Vector2(13, -2)
+ambience_preset = &"lake"
+ambience_volume_db = -16.0

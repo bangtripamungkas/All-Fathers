@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HookData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/equipment/hook_data.gd" id="1_hook"]
+
+[resource]
+script = ExtResource("1_hook")
+hook_size = 2
+hook_set_efficiency = 0.85
+hook_hold_strength = 1.35
+fish_size_affinity = Vector2(45, 200)
+summary = "Holds the biggest fish. Small fish often spit it."
+id = &"large"
+display_name = "Large Hook"
+local_name = "Kail besar"
+description = "A thick forged hook. Once it is in a big fish it stays in, but small fish struggle to take it at all."

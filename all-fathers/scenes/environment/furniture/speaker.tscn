@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/speaker.res" id="1_gd7v3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rw4up"]
+size = Vector3(0.28, 0.95, 0.3)
+
+[node name="Speaker" type="StaticBody3D" unique_id=1498036911]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=509671760]
+mesh = ExtResource("1_gd7v3")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=379770852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("BoxShape3D_rw4up")

@@ -1,0 +1,49 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/fish_body.gdshader" id="1_ddm5g"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ddm5g")
+shader_parameter/head_z = 0.175
+shader_parameter/tail_z = -0.175
+shader_parameter/wave_count = 1.25
+shader_parameter/wave_start = 0.18
+shader_parameter/wave_amplitude = 0.11
+shader_parameter/head_yaw = 0.12
+shader_parameter/turn_curve = null
+shader_parameter/pectoral_swing = 0.25
+shader_parameter/fin_ripple = 0.09
+shader_parameter/jaw_drop = 0.004
+shader_parameter/morph_head = null
+shader_parameter/morph_back = null
+shader_parameter/morph_peduncle = null
+shader_parameter/morph_fins = null
+shader_parameter/back_color = Color(0.11, 0.1, 0.09, 1)
+shader_parameter/side_color = Color(0.24, 0.22, 0.2, 1)
+shader_parameter/belly_color = Color(0.6, 0.56, 0.5, 1)
+shader_parameter/bar_color = null
+shader_parameter/bar_count = null
+shader_parameter/bar_strength = 0.0
+shader_parameter/throat_color = null
+shader_parameter/throat_strength = 0.0
+shader_parameter/scale_style = null
+shader_parameter/scales_along = null
+shader_parameter/scales_around = null
+shader_parameter/scale_contrast = 0.0
+shader_parameter/scale_relief = 0.0
+shader_parameter/scale_normal_strength = null
+shader_parameter/head_start = 0.0
+shader_parameter/gill_color = null
+shader_parameter/mottle_color = Color(0.32, 0.3, 0.26, 1)
+shader_parameter/mottle_strength = 0.35
+shader_parameter/mottle_scale = 12.0
+shader_parameter/lateral_line = 0.15
+shader_parameter/band_strength = null
+shader_parameter/band_level = null
+shader_parameter/band_width = null
+shader_parameter/mouth_level = -0.25
+shader_parameter/metallic_value = 0.1
+shader_parameter/roughness_value = 0.22
+shader_parameter/sheen_color = Color(0.6, 0.62, 0.65, 1)
+shader_parameter/sheen_strength = 0.35

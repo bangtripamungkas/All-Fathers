@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RodData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/equipment/rod_data.gd" id="1_rod"]
+
+[resource]
+script = ExtResource("1_rod")
+rod_strength = 0.5
+rod_flexibility = 0.5
+control_efficiency = 0.5
+max_line_load_modifier = 1.0
+summary = "Balanced all-rounder. No weakness, no special strength."
+icon_color = Color(0.62, 0.45, 0.26, 1)
+id = &"basic"
+display_name = "Basic Rod"
+local_name = "Joran biasa"
+description = "A plain fibreglass rod from the market stall. Does everything reasonably well."

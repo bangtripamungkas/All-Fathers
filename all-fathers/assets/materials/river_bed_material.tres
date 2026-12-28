@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/lakebed.gdshader" id="1_bed"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bed")
+shader_parameter/sand_color = Color(0.47, 0.43, 0.35, 1)
+shader_parameter/mud_color = Color(0.3, 0.28, 0.23, 1)
+shader_parameter/algae_color = Color(0.24, 0.3, 0.14, 1)
+shader_parameter/algae_amount = 0.22
+shader_parameter/pattern_scale = 0.9
+shader_parameter/roughness_value = 0.9
+shader_parameter/caustic_color = Color(0.78, 0.96, 0.86, 1)
+shader_parameter/caustic_strength = 0.75
+shader_parameter/caustic_scale = 1.2
+shader_parameter/caustic_speed = 0.5
+shader_parameter/caustic_fade_depth = 4.0
+shader_parameter/depth_darkening = 0.65

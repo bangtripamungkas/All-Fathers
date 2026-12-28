@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/saung.res" id="1_o4fqn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/home/saung_roof.res" id="2_7yl4d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rib4j"]
+size = Vector3(4, 0.06, 3.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bikpg"]
+size = Vector3(3.8, 1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8mloe"]
+size = Vector3(3.8, 1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ku0qc"]
+size = Vector3(0.1, 1, 3.2)
+
+[node name="Saung" type="StaticBody3D" unique_id=658582347]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=919304655]
+mesh = ExtResource("1_o4fqn")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1171950866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+shape = SubResource("BoxShape3D_rib4j")
+
+[node name="Collision1" type="CollisionShape3D" parent="." unique_id=927384083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.5, -1.6)
+shape = SubResource("BoxShape3D_bikpg")
+
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=274661473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.5, 1.6)
+shape = SubResource("BoxShape3D_8mloe")
+
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1366512984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.88, 0.5, 0)
+shape = SubResource("BoxShape3D_ku0qc")
+
+[node name="Roof" type="MeshInstance3D" parent="." unique_id=497405969 groups=["no_merge"]]
+mesh = ExtResource("2_7yl4d")

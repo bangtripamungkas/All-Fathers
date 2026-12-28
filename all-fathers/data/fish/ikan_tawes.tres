@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_data.gd" id="1_fish_data"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fish/ikan_tawes.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_fish_data")
+id = &"ikan_tawes"
+display_name = "Silver Barb"
+local_name = "Ikan Tawes"
+description = "A small, bright silver barb with orange fins that travels in quick schools. Fun on light gear: it darts left and right but tires fast."
+rarity = 0
+difficulty = 0.18
+min_size_cm = 8.0
+max_size_cm = 30.0
+spawn_weight = 45.0
+prefers_deep_water = false
+model_scene = ExtResource("2_model")
+model_length_cm = 22.0
+population = 7
+cruise_speed = 0.45
+burst_speed = 2.0
+acceleration = 1.8
+turn_rate_degrees = 220.0
+tail_beat_frequency = 3.6
+schooling = 0.7
+swim_height = Vector2(0.4, 1.6)
+detection_radius = 4.0
+inspect_time = Vector2(0.6, 1.5)
+hesitation_chance = 0.5
+max_inspections = 3
+ignore_cooldown = 6.0
+catchable = true
+activity_by_period = PackedFloat32Array(1.3, 1.2, 0.9, 0.25)
+size_class_limits_cm = PackedFloat32Array(11, 15, 20, 24, 27)
+size_class_weights = PackedFloat32Array(14, 28, 30, 17, 8, 3)
+size_strength_bonus = Vector2(-0.1, 0.14)
+girth_growth = 0.3
+shape_change = 0.7
+weight_a = 0.0175
+weight_b = 3.0
+moving_bait_interest = 0.9
+snatch_chance = 0.2
+caution = 60.0
+bait_type_appeal = PackedFloat32Array(4, 8, 6, -4, 0)
+jump_tendency = 0.45
+jump_height = Vector2(0.2, 0.45)
+scientific_name = "Barbonymus gonionotus"
+family = "Carp (barb)"
+habitat = "Open water and gentle currents"
+habitat_tags = PackedStringArray("open_water", "river", "current")
+preferred_depth = Vector2(0.5, 2.5)
+depth_affinity = 0.35
+fight_style = 4
+turn_frequency = 1.6
+run_length = 0.65
+run_frequency = 1.3
+run_speed = 1.3
+fight_stamina = 0.8

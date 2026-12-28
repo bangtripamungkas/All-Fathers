@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fishing_rod.gd" id="1_fishing_rod"]
+[ext_resource type="Material" path="res://assets/materials/cork_material.tres" id="2_cork_material"]
+[ext_resource type="Material" path="res://assets/materials/black_plastic_material.tres" id="3_black_plastic_material"]
+[ext_resource type="Material" path="res://assets/materials/rod_material.tres" id="4_rod_material"]
+[ext_resource type="Material" path="res://assets/materials/reel_material.tres" id="5_reel_material"]
+[ext_resource type="Material" path="res://assets/materials/steel_material.tres" id="6_steel_material"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("2_cork_material")
+top_radius = 0.015
+bottom_radius = 0.017
+height = 0.4
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("3_black_plastic_material")
+top_radius = 0.019
+bottom_radius = 0.019
+height = 0.03
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("4_rod_material")
+top_radius = 0.012
+bottom_radius = 0.013
+height = 0.12
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("5_reel_material")
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.05
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("5_reel_material")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.06
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+material = ExtResource("6_steel_material")
+top_radius = 0.026
+bottom_radius = 0.026
+height = 0.03
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("5_reel_material")
+size = Vector3(0.006, 0.06, 0.008)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8"]
+material = ExtResource("3_black_plastic_material")
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.025
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_9"]
+material = ExtResource("4_rod_material")
+top_radius = 0.0075
+bottom_radius = 0.009
+height = 0.55
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("6_steel_material")
+size = Vector3(0.012, 0.02, 0.004)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_11"]
+material = ExtResource("4_rod_material")
+top_radius = 0.0055
+bottom_radius = 0.0075
+height = 0.55
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_12"]
+material = ExtResource("4_rod_material")
+top_radius = 0.004
+bottom_radius = 0.0055
+height = 0.5
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_13"]
+material = ExtResource("4_rod_material")
+top_radius = 0.0025
+bottom_radius = 0.004
+height = 0.45
+radial_segments = 8
+rings = 1
+
+[node name="FishingRod" type="Node3D" node_paths=PackedStringArray("tip", "reel_crank")]
+script = ExtResource("1_fishing_rod")
+sections = Array[NodePath]([NodePath("Pivot0"), NodePath("Pivot0/Pivot1"), NodePath("Pivot0/Pivot1/Pivot2"), NodePath("Pivot0/Pivot1/Pivot2/Pivot3")])
+tip = NodePath("Pivot0/Pivot1/Pivot2/Pivot3/Tip")
+reel_crank = NodePath("ReelCrank")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.05)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="ButtCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.265)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="ReelSeat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.2)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="ReelFoot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, -0.05)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="ReelBody" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.07, -0.05)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Spool" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.07, -0.095)
+mesh = SubResource("CylinderMesh_6")
+
+[node name="ReelCrank" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.036, -0.07, -0.04)
+
+[node name="CrankArm" type="MeshInstance3D" parent="ReelCrank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+mesh = SubResource("BoxMesh_7")
+
+[node name="CrankKnob" type="MeshInstance3D" parent="ReelCrank"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.012, -0.06, 0)
+mesh = SubResource("CylinderMesh_8")
+
+[node name="Pivot0" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.26)
+
+[node name="Section" type="MeshInstance3D" parent="Pivot0"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.275)
+mesh = SubResource("CylinderMesh_9")
+
+[node name="Guide" type="MeshInstance3D" parent="Pivot0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, -0.52)
+mesh = SubResource("BoxMesh_10")
+
+[node name="Pivot1" type="Node3D" parent="Pivot0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.55)
+
+[node name="Section" type="MeshInstance3D" parent="Pivot0/Pivot1"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.275)
+mesh = SubResource("CylinderMesh_11")
+
+[node name="Guide" type="MeshInstance3D" parent="Pivot0/Pivot1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, -0.52)
+mesh = SubResource("BoxMesh_10")
+
+[node name="Pivot2" type="Node3D" parent="Pivot0/Pivot1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.55)
+
+[node name="Section" type="MeshInstance3D" parent="Pivot0/Pivot1/Pivot2"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.25)
+mesh = SubResource("CylinderMesh_12")
+
+[node name="Guide" type="MeshInstance3D" parent="Pivot0/Pivot1/Pivot2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, -0.47)
+mesh = SubResource("BoxMesh_10")
+
+[node name="Pivot3" type="Node3D" parent="Pivot0/Pivot1/Pivot2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="Section" type="MeshInstance3D" parent="Pivot0/Pivot1/Pivot2/Pivot3"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.225)
+mesh = SubResource("CylinderMesh_13")
+
+[node name="Guide" type="MeshInstance3D" parent="Pivot0/Pivot1/Pivot2/Pivot3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, -0.42)
+mesh = SubResource("BoxMesh_10")
+
+[node name="Tip" type="Marker3D" parent="Pivot0/Pivot1/Pivot2/Pivot3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)

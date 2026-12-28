@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WaterDepthProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/location/water_depth_profile.gd" id="1_depth"]
+
+[sub_resource type="Curve" id="Curve_river"]
+_data = [Vector2(0, 0), 0.0, 3.0, 0, 0, Vector2(0.07, 0.25), 2.0, 1.0, 0, 0, Vector2(0.17, 0.34), 1.5, 3.0, 0, 0, Vector2(0.3, 0.85), 3.0, 1.5, 0, 0, Vector2(0.48, 1), 0.0, 0.0, 0, 0, Vector2(0.64, 0.78), -2.0, -2.5, 0, 0, Vector2(0.78, 0.38), -2.8, -2.4, 0, 0, Vector2(0.92, 0.1), -1.6, -1.2, 0, 0, Vector2(1, 0), -0.6, 0.0, 0, 0]
+point_count = 9
+
+[resource]
+script = ExtResource("1_depth")
+area_min = Vector2(-34, -25.5)
+area_max = Vector2(34, 2.5)
+cell_size = 0.7
+shallow_depth = 0.35
+deep_depth = 3.3
+depth_curve = SubResource("Curve_river")
+curve_z_start = 2.5
+curve_z_end = -25.0
+noise_amplitude = 0.22
+detail_amplitude = 0.06
+min_depth = 0.22
+bed_floor = -4.6
+edge_blend = 0.0
+random_seed = 23
+deep_zone = Vector2(-17, -5.5)

@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/fish_eye.gdshader" id="1_iwkct"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_iwkct")
+shader_parameter/head_z = 0.75
+shader_parameter/tail_z = -0.8
+shader_parameter/wave_count = 0.65
+shader_parameter/wave_start = 0.2
+shader_parameter/wave_amplitude = 0.065
+shader_parameter/head_yaw = 0.06
+shader_parameter/turn_curve = 0.18
+shader_parameter/pectoral_swing = 0.22
+shader_parameter/fin_ripple = 0.04
+shader_parameter/jaw_drop = 0.05
+shader_parameter/iris_color = Color(0.95, 0.62, 0.16, 1)
+shader_parameter/iris_inner_color = Color(0.55, 0.25, 0.06, 1)
+shader_parameter/rim_color = null
+shader_parameter/pupil_size = 0.34
+shader_parameter/iris_size = null
+shader_parameter/glow = 0.5

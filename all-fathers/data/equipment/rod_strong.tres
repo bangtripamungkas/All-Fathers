@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RodData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/equipment/rod_data.gd" id="1_rod"]
+
+[resource]
+script = ExtResource("1_rod")
+rod_strength = 0.9
+rod_flexibility = 0.2
+control_efficiency = 0.35
+max_line_load_modifier = 1.2
+summary = "Bullies heavy fish and takes a high load. Stiff: jolts hit hard."
+icon_color = Color(0.3, 0.32, 0.4, 1)
+id = &"strong"
+display_name = "Strong Rod"
+local_name = "Joran kuat"
+description = "A thick, heavy rod built for monsters. Lifts big fish and tires them fast, but a stiff tip passes every jolt straight to the line."

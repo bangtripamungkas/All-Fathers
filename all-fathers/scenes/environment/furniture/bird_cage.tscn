@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/bird_cage.res" id="1_ip33r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ofvka"]
+size = Vector3(0.4, 2.3, 0.4)
+
+[node name="BirdCage" type="StaticBody3D" unique_id=1013010636]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2026696945]
+mesh = ExtResource("1_ip33r")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=847364586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("BoxShape3D_ofvka")

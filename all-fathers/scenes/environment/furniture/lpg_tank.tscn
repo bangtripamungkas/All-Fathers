@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/lpg_tank.res" id="1_yf21n"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_64ph4"]
+size = Vector3(0.28, 0.44, 0.28)
+
+[node name="LpgTank" type="StaticBody3D" unique_id=1985777089]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2107725225]
+mesh = ExtResource("1_yf21n")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1376648825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("BoxShape3D_64ph4")

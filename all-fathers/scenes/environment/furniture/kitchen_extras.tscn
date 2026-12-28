@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/kitchen_extras.res" id="1_62vqs"]
+
+[node name="KitchenExtras" type="StaticBody3D" unique_id=1559872910]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1485649378]
+cast_shadow = 0
+mesh = ExtResource("1_62vqs")

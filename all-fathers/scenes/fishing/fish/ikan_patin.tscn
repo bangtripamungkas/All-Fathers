@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_model.gd" id="1_fa3u4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish/ikan_patin.res" id="2_8ow5y"]
+
+[node name="Patin" type="Node3D" unique_id=837752087]
+script = ExtResource("1_fa3u4")
+idle_tail_frequency = 1.1
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1720725277]
+mesh = ExtResource("2_8ow5y")
+
+[node name="Mouth" type="Marker3D" parent="." unique_id=834471780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.011, 0.294)

@@ -1,0 +1,45 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://b2bviuflaam7l"
+path.s3tc="res://.godot/imported/pak_bambang_beard_baked.png-81f67f692872ae9257f803964e2ac9eb.s3tc.ctex"
+path.etc2="res://.godot/imported/pak_bambang_beard_baked.png-81f67f692872ae9257f803964e2ac9eb.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "982c226e6e7a2e44cd6c3ebdea98c9c9"
+}
+
+[deps]
+
+source_file="res://assets/models/father/pak_bambang_beard_baked.png"
+dest_files=["res://.godot/imported/pak_bambang_beard_baked.png-81f67f692872ae9257f803964e2ac9eb.s3tc.ctex", "res://.godot/imported/pak_bambang_beard_baked.png-81f67f692872ae9257f803964e2ac9eb.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/lake_water.gdshader" id="1_water"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_water")
+shader_parameter/water_color = Color(0.11, 0.25, 0.19, 1)
+shader_parameter/grazing_color = Color(0.4, 0.5, 0.44, 1)
+shader_parameter/opacity = 0.7
+shader_parameter/ripple_strength = 0.3
+shader_parameter/ripple_speed = 0.9
+shader_parameter/ripple_fade_distance = 60.0
+shader_parameter/roughness_value = 0.06
+shader_parameter/flow = Vector2(0.4, 0)
+shader_parameter/current_lines = 0.55

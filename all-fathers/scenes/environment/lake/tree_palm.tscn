@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/palm_trunk_material.tres" id="1_palm_trunk_material"]
+[ext_resource type="Material" path="res://assets/materials/palm_leaf_material.tres" id="2_palm_leaf_material"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("1_palm_trunk_material")
+top_radius = 0.13
+bottom_radius = 0.15
+height = 1.6
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("1_palm_trunk_material")
+top_radius = 0.118
+bottom_radius = 0.138
+height = 1.6
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("1_palm_trunk_material")
+top_radius = 0.106
+bottom_radius = 0.126
+height = 1.6
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("1_palm_trunk_material")
+top_radius = 0.094
+bottom_radius = 0.114
+height = 1.6
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("1_palm_trunk_material")
+top_radius = 0.082
+bottom_radius = 0.102
+height = 1.6
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("2_palm_leaf_material")
+size = Vector3(0.5, 0.04, 3)
+
+[sub_resource type="SphereMesh" id="SphereMesh_7"]
+material = ExtResource("1_palm_trunk_material")
+radius = 1
+height = 2
+radial_segments = 8
+rings = 4
+
+[node name="TreePalm" type="Node3D"]
+
+[node name="TrunkSegment" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9976, 0.0698, 0, -0.0698, 0.9976, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="TrunkSegment2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9959, 0.0906, 0, -0.0906, 0.9959, 0, 0, 0, 1, 0.12, 2.35, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="TrunkSegment3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9938, 0.1115, 0, -0.1115, 0.9938, 0, 0, 0, 1, 0.24, 3.9, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="TrunkSegment4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9912, 0.1323, 0, -0.1323, 0.9912, 0, 0, 0, 1, 0.36, 5.45, 0)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="TrunkSegment5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9882, 0.153, 0, -0.153, 0.9882, 0, 0, 0, 1, 0.48, 7, 0)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Frond" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9981, -0.0289, -0.0543, 0, 0.8829, -0.4695, 0.0615, 0.4686, 0.8813, 0.514, 7.55, 1.3974)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Frond2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7878, 0.2891, 0.5438, 0, 0.8829, -0.4695, -0.6159, 0.3699, 0.6956, 1.4623, 7.55, 1.103)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Frond3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.0527, 0.4688, 0.8817, 0, 0.8829, -0.4695, -0.9986, -0.0247, -0.0465, 1.9981, 7.55, -0.0737)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Frond4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5941, 0.3776, 0.7102, 0, 0.8829, -0.4695, -0.8044, -0.2789, -0.5246, 1.7261, 7.55, -0.8317)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Frond5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.9999, -0.0059, -0.0111, 0, 0.8829, -0.4695, 0.0125, -0.4694, -0.8829, 0.5825, 7.55, -1.3999)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Frond6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7395, -0.316, -0.5944, 0, 0.8829, -0.4695, 0.6732, -0.3472, -0.6529, -0.3425, 7.55, -1.0353)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Frond7" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1537, -0.4639, -0.8725, 0, 0.8829, -0.4695, 0.9881, -0.0721, -0.1357, -0.7834, 7.55, -0.2151)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Frond8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7089, -0.3311, -0.6227, 0, 0.8829, -0.4695, 0.7053, 0.3328, 0.626, -0.3874, 7.55, 0.9925)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Coconut" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.14, 0, 0, 0, 0.15, 0, 0, 0, 0.14, 0.75, 7.6, 0)
+mesh = SubResource("SphereMesh_7")
+
+[node name="Coconut2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.14, 0, 0, 0, 0.15, 0, 0, 0, 0.14, 0.5243, 7.6, 0.1295)
+mesh = SubResource("SphereMesh_7")
+
+[node name="Coconut3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.14, 0, 0, 0, 0.15, 0, 0, 0, 0.14, 0.5265, 7.6, -0.1307)
+mesh = SubResource("SphereMesh_7")

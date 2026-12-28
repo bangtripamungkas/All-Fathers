@@ -1,0 +1,777 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fishing_ui.gd" id="1_ui"]
+[ext_resource type="Script" path="res://scripts/fishing/ui/tension_gauge.gd" id="2_gauge"]
+[ext_resource type="Script" path="res://scripts/fishing/ui/cast_ruler.gd" id="3_ruler"]
+[ext_resource type="Script" path="res://scripts/fishing/ui/catch_stage.gd" id="4_stage"]
+[ext_resource type="Script" path="res://scripts/fishing/ui/size_scale_bar.gd" id="5_scale"]
+[ext_resource type="Script" path="res://scripts/fishing/ui/top_catches_panel.gd" id="6_top"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.1, 0.09, 0.07, 0.9)
+border_width_bottom = 3
+border_color = Color(0.86, 0.64, 0.34, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.86, 0.55, 0.2, 0.92)
+border_width_bottom = 4
+border_color = Color(0.55, 0.32, 0.1, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.7, 0.42, 0.14, 0.95)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_disabled"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.35, 0.33, 0.3, 0.7)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_out"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2, 0.45, 0.72, 0.92)
+border_width_bottom = 4
+border_color = Color(0.1, 0.24, 0.42, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_out_pressed"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.14, 0.33, 0.55, 0.95)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aim"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.12, 0.11, 0.09, 0.72)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.86, 0.64, 0.34, 0.9)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aim_pressed"]
+content_margin_left = 8.0
+content_margin_top = 10.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.86, 0.55, 0.2, 0.85)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.08, 0.08, 0.08, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_power_fill"]
+bg_color = Color(1, 0.62, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tension_fill"]
+bg_color = Color(0.35, 0.8, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_reel_fill"]
+bg_color = Color(0.35, 0.65, 0.95, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0, 0, 0, 0)
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.88, 0.92, 1)
+ambient_light_energy = 0.7
+tonemap_mode = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_result"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.07, 0.08, 0.1, 0.96)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0.95, 0.72, 0.3, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.72, 0.3, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.16, 0.15, 0.13, 1)
+border_width_bottom = 3
+border_color = Color(0.95, 0.72, 0.3, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="FishingUI" type="CanvasLayer"]
+script = ExtResource("1_ui")
+
+[node name="TouchArea" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Flash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.2, 0.1, 0)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_constants/separation = 16
+
+[node name="HomeButton" type="Button" parent="TopBar"]
+custom_minimum_size = Vector2(140, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "< Home"
+
+[node name="Title" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Danau Tenang - Calm Lake"
+vertical_alignment = 1
+
+[node name="ClockButton" type="Button" parent="TopBar"]
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "06:30  Morning"
+
+[node name="ViewButton" type="Button" parent="TopBar"]
+custom_minimum_size = Vector2(190, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "View: Underwater"
+
+[node name="Catches" type="Label" parent="TopBar"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Catches: 0"
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 122.0
+offset_right = 380.0
+offset_bottom = 162.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 22
+text = "Hold CAST to charge, release to cast."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BiteAlert" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -240.0
+offset_right = 300.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(300, 60)
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.25, 0.05, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 46
+text = "STRIKE!
+Tap to hook!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CatchBanner" type="VBoxContainer" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -340.0
+offset_top = 76.0
+offset_right = 340.0
+offset_bottom = 196.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="CatchBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.25, 0.05, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 46
+text = "GOT IT!"
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="CatchBanner"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Fish - MEDIUM - 0 cm"
+horizontal_alignment = 1
+
+[node name="PowerMeter" type="VBoxContainer" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -170.0
+offset_right = 260.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="PowerLabel" type="Label" parent="PowerMeter"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+visible = false
+text = "Cast power"
+horizontal_alignment = 1
+
+[node name="PowerBar" type="ProgressBar" parent="PowerMeter"]
+visible = false
+custom_minimum_size = Vector2(440, 34)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_power_fill")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="CastRuler" type="Control" parent="PowerMeter"]
+custom_minimum_size = Vector2(520, 116)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_ruler")
+
+[node name="ReelPanel" type="VBoxContainer" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -262.0
+offset_right = 260.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="TensionGauge" type="Control" parent="ReelPanel"]
+custom_minimum_size = Vector2(520, 136)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_gauge")
+
+[node name="TensionLabel" type="Label" parent="ReelPanel"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Line tension"
+horizontal_alignment = 1
+
+[node name="TensionBar" type="ProgressBar" parent="ReelPanel"]
+visible = false
+custom_minimum_size = Vector2(440, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tension_fill")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="ReelLabel" type="Label" parent="ReelPanel"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Reeled in"
+horizontal_alignment = 1
+
+[node name="ReelBar" type="ProgressBar" parent="ReelPanel"]
+custom_minimum_size = Vector2(440, 24)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_reel_fill")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="Hint" type="Label" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -262.0
+offset_right = 306.0
+offset_bottom = -162.0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "Hint"
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="ActionButton" type="Button" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -150.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.95, 0.85, 1)
+theme_override_colors/font_disabled_color = Color(0.8, 0.8, 0.8, 0.7)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
+text = "HOLD TO
+CAST"
+
+[node name="AimControls" type="HBoxContainer" parent="."]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -150.0
+offset_right = 264.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="AimLeft" type="Button" parent="AimControls"]
+custom_minimum_size = Vector2(112, 126)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_aim")
+theme_override_styles/hover = SubResource("StyleBoxFlat_aim")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_aim_pressed")
+text = "<"
+
+[node name="AimRight" type="Button" parent="AimControls"]
+custom_minimum_size = Vector2(112, 126)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_aim")
+theme_override_styles/hover = SubResource("StyleBoxFlat_aim")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_aim_pressed")
+text = ">"
+
+[node name="ReelOutButton" type="Button" parent="."]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -150.0
+offset_right = 250.0
+offset_bottom = -24.0
+grow_vertical = 0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_out")
+theme_override_styles/hover = SubResource("StyleBoxFlat_out")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_out_pressed")
+text = "HOLD TO
+REEL OUT"
+
+[node name="ResultPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -545.0
+offset_top = -310.0
+offset_right = 545.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result")
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="Label" parent="ResultPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.25, 0.12, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+text = "You caught a fish!"
+horizontal_alignment = 1
+
+[node name="Body" type="BoxContainer" parent="ResultPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Left" type="VBoxContainer" parent="ResultPanel/VBox/Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PreviewFrame" type="Control" parent="ResultPanel/VBox/Body/Left"]
+custom_minimum_size = Vector2(600, 318)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Preview" type="SubViewportContainer" parent="ResultPanel/VBox/Body/Left/PreviewFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="ResultPanel/VBox/Body/Left/PreviewFrame/Preview"]
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 1
+size = Vector2i(600, 318)
+render_target_update_mode = 4
+
+[node name="Stage" type="Node3D" parent="ResultPanel/VBox/Body/Left/PreviewFrame/Preview/SubViewport" node_paths=PackedStringArray("camera", "model_holder")]
+script = ExtResource("4_stage")
+camera = NodePath("Camera3D")
+model_holder = NodePath("ModelHolder")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="ResultPanel/VBox/Body/Left/PreviewFrame/Preview/SubViewport/Stage"]
+environment = SubResource("Environment_preview")
+
+[node name="Camera3D" type="Camera3D" parent="ResultPanel/VBox/Body/Left/PreviewFrame/Preview/SubViewport/Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+fov = 24.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="ResultPanel/VBox/Body/Left/PreviewFrame/Preview/SubViewport/Stage"]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 2, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.3
+
+[node name="FillLight" type="DirectionalLight3D" parent="ResultPanel/VBox/Body/Left/PreviewFrame/Preview/SubViewport/Stage"]
+transform = Transform3D(0.866025, 0.25, -0.433013, 0, 0.866025, 0.5, 0.5, -0.433013, 0.75, 0, 2, 0)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.45
+
+[node name="RimLight" type="DirectionalLight3D" parent="ResultPanel/VBox/Body/Left/PreviewFrame/Preview/SubViewport/Stage"]
+transform = Transform3D(1, 0, 0, 0, -0.5, 0.866025, 0, -0.866025, -0.5, 0, 2, 0)
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 0.8
+
+[node name="ModelHolder" type="Node3D" parent="ResultPanel/VBox/Body/Left/PreviewFrame/Preview/SubViewport/Stage"]
+
+[node name="Border" type="Panel" parent="ResultPanel/VBox/Body/Left/PreviewFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="SizeClass" type="Label" parent="ResultPanel/VBox/Body/Left/PreviewFrame"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 420.0
+offset_bottom = 64.0
+rotation = -0.05
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 44
+text = "MEDIUM"
+
+[node name="TopCatches" type="PanelContainer" parent="ResultPanel/VBox/Body/Left"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("6_top")
+
+[node name="Info" type="VBoxContainer" parent="ResultPanel/VBox/Body"]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="FishName" type="Label" parent="ResultPanel/VBox/Body/Info"]
+custom_minimum_size = Vector2(428, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 36
+text = "Fish"
+autowrap_mode = 3
+
+[node name="LocalName" type="Label" parent="ResultPanel/VBox/Body/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.72, 0.66, 1)
+theme_override_font_sizes/font_size = 17
+text = "Local name"
+
+[node name="Stats" type="GridContainer" parent="ResultPanel/VBox/Body/Info"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="LengthCard" type="PanelContainer" parent="ResultPanel/VBox/Body/Info/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/VBox/Body/Info/Stats/LengthCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="ResultPanel/VBox/Body/Info/Stats/LengthCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.72, 0.3, 1)
+theme_override_font_sizes/font_size = 13
+text = "LENGTH"
+
+[node name="Size" type="Label" parent="ResultPanel/VBox/Body/Info/Stats/LengthCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "0 cm"
+
+[node name="WeightCard" type="PanelContainer" parent="ResultPanel/VBox/Body/Info/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/VBox/Body/Info/Stats/WeightCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="ResultPanel/VBox/Body/Info/Stats/WeightCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.72, 0.3, 1)
+theme_override_font_sizes/font_size = 13
+text = "WEIGHT"
+
+[node name="Weight" type="Label" parent="ResultPanel/VBox/Body/Info/Stats/WeightCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "0 g"
+
+[node name="RarityCard" type="PanelContainer" parent="ResultPanel/VBox/Body/Info/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/VBox/Body/Info/Stats/RarityCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="ResultPanel/VBox/Body/Info/Stats/RarityCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.72, 0.3, 1)
+theme_override_font_sizes/font_size = 13
+text = "RARITY"
+
+[node name="Rarity" type="Label" parent="ResultPanel/VBox/Body/Info/Stats/RarityCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Common"
+
+[node name="BaitCard" type="PanelContainer" parent="ResultPanel/VBox/Body/Info/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/VBox/Body/Info/Stats/BaitCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="ResultPanel/VBox/Body/Info/Stats/BaitCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.72, 0.3, 1)
+theme_override_font_sizes/font_size = 13
+text = "BAIT"
+
+[node name="Bait" type="Label" parent="ResultPanel/VBox/Body/Info/Stats/BaitCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "-"
+text_overrun_behavior = 3
+
+[node name="SizeScale" type="Control" parent="ResultPanel/VBox/Body/Info"]
+custom_minimum_size = Vector2(428, 40)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("5_scale")
+
+[node name="Achievement" type="Label" parent="ResultPanel/VBox/Body/Info"]
+custom_minimum_size = Vector2(428, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.3, 0.12, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 18
+text = "NEW PERSONAL BEST!"
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="ResultPanel/VBox/Body/Info"]
+custom_minimum_size = Vector2(428, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.86, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "Description"
+autowrap_mode = 3
+max_lines_visible = 3
+
+[node name="ContinueButton" type="Button" parent="ResultPanel/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+text = "Continue Fishing"
+
+[node name="ContinueHint" type="Label" parent="ResultPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+text = "Tap CONTINUE FISHING or press SPACE to cast again"
+horizontal_alignment = 1

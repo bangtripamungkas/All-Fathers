@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/wood_dark_material.tres" id="1_wood_dark_material"]
+[ext_resource type="Material" path="res://assets/materials/sofa_fabric_material.tres" id="2_sofa_fabric_material"]
+[ext_resource type="Material" path="res://assets/materials/cushion_material.tres" id="3_cushion_material"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("1_wood_dark_material")
+size = Vector3(0.06, 0.08, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("2_sofa_fabric_material")
+size = Vector3(2, 0.3, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_sofa_fabric_material")
+size = Vector3(0.84, 0.12, 0.62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("2_sofa_fabric_material")
+size = Vector3(2, 0.45, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("2_sofa_fabric_material")
+size = Vector3(0.16, 0.26, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("3_cushion_material")
+size = Vector3(0.36, 0.3, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(2, 0.83, 0.85)
+
+[node name="Sofa" type="StaticBody3D"]
+
+[node name="Leg" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.04, -0.34)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.04, 0.34)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.04, -0.34)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.04, 0.34)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="SeatCushionLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, 0.44, 0.09)
+mesh = SubResource("BoxMesh_3")
+
+[node name="SeatCushionRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 0.44, 0.09)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Backrest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.605, -0.315)
+mesh = SubResource("BoxMesh_4")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.51, 0)
+mesh = SubResource("BoxMesh_5")
+
+[node name="ArmRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.51, 0)
+mesh = SubResource("BoxMesh_5")
+
+[node name="PillowLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9659, 0.2588, 0, -0.2588, 0.9659, -0.55, 0.66, -0.15)
+mesh = SubResource("BoxMesh_6")
+
+[node name="PillowRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9659, 0.2588, 0, -0.2588, 0.9659, 0.55, 0.66, -0.15)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.415, 0)
+shape = SubResource("BoxShape3D_7")

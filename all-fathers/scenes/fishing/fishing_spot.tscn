@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fishing/fishing_rod.tscn" id="2_rod"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fishing_float.tscn" id="3_float"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fish_shadow.tscn" id="4_shadow"]
+[ext_resource type="Script" path="res://scripts/fishing/fishing_line.gd" id="5_line"]
+[ext_resource type="Script" path="res://scripts/fishing/fishing_controller.gd" id="6_controller"]
+[ext_resource type="Resource" path="res://data/fishing/default_fishing_config.tres" id="7_config"]
+[ext_resource type="Script" path="res://scripts/fishing/fish_data.gd" id="8_fish_data"]
+[ext_resource type="Resource" path="res://data/fish/ikan_nila.tres" id="9_nila"]
+[ext_resource type="Resource" path="res://data/fish/lapisbaja_purba.tres" id="10_purba"]
+[ext_resource type="Script" path="res://scripts/fishing/fishing_audio.gd" id="11_audio"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fishing_ui.tscn" id="12_ui"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/underwater/underwater_environment.tscn" id="13_underwater"]
+[ext_resource type="Script" path="res://scripts/fishing/underwater/fishing_bait.gd" id="14_bait"]
+[ext_resource type="Script" path="res://scripts/fishing/underwater/fish_population.gd" id="15_population"]
+[ext_resource type="Script" path="res://scripts/fishing/underwater/fishing_camera_director.gd" id="16_director"]
+[ext_resource type="Environment" path="res://assets/environments/underwater_look.tres" id="17_look"]
+[ext_resource type="Resource" path="res://data/fish/ikan_wader.tres" id="18_wader"]
+[ext_resource type="Script" path="res://scripts/world/game_clock.gd" id="19_clock"]
+[ext_resource type="Script" path="res://scripts/world/day_night_lighting.gd" id="20_lighting"]
+[ext_resource type="Script" path="res://scripts/fishing/cast_aim_marker.gd" id="21_aim"]
+[ext_resource type="Script" path="res://scripts/fishing/underwater/fish_activity_indicators.gd" id="22_indicators"]
+[ext_resource type="Script" path="res://scripts/fishing/location/fishing_site.gd" id="25_site"]
+[ext_resource type="Resource" path="res://data/locations/location_catalog.tres" id="26_catalog"]
+[ext_resource type="Resource" path="res://data/locations/jambidan_lake.tres" id="27_jambidan"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lake"]
+sky_top_color = Color(0.27, 0.45, 0.72, 1)
+sky_horizon_color = Color(0.84, 0.8, 0.72, 1)
+ground_bottom_color = Color(0.18, 0.2, 0.16, 1)
+ground_horizon_color = Color(0.84, 0.8, 0.72, 1)
+sun_angle_max = 25.0
+sun_curve = 0.12
+
+[sub_resource type="Sky" id="Sky_lake"]
+sky_material = SubResource("ProceduralSkyMaterial_lake")
+
+[sub_resource type="Environment" id="Environment_lake"]
+background_mode = 2
+sky = SubResource("Sky_lake")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+reflected_light_source = 2
+tonemap_mode = 4
+fog_enabled = true
+fog_light_color = Color(0.72, 0.76, 0.78, 1)
+fog_density = 0.0022
+fog_sky_affect = 0.15
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 0.95
+
+[node name="FishingSpot" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_lake")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.707107, -0.353553, 0.612372, 0, 0.866025, 0.5, -0.707107, 0.353553, -0.612372, 0, 30, 0)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 1.5
+shadow_enabled = true
+shadow_blur = 0.8
+directional_shadow_max_distance = 70.0
+
+[node name="GameClock" type="Node" parent="."]
+script = ExtResource("19_clock")
+
+[node name="DayNightLighting" type="Node" parent="." node_paths=PackedStringArray("clock", "sun", "world_environment")]
+script = ExtResource("20_lighting")
+clock = NodePath("../GameClock")
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+underwater_look = ExtResource("17_look")
+
+[node name="UnderwaterEnvironment" parent="." instance=ExtResource("13_underwater")]
+
+[node name="FishingRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.17, 3)
+
+[node name="FishingCamera" type="Camera3D" parent="FishingRig"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, 0, 0, 0)
+cull_mask = 1048573
+current = true
+fov = 62.0
+far = 1000.0
+
+[node name="RodMount" type="Node3D" parent="FishingRig/FishingCamera"]
+transform = Transform3D(0.953217, 0.21547, 0.212012, -0.057141, 0.817157, -0.573576, -0.296836, 0.534628, 0.79124, 0.3, -0.5, -0.55)
+
+[node name="FishingRod" parent="FishingRig/FishingCamera/RodMount" instance=ExtResource("2_rod")]
+
+[node name="FishingFloat" parent="." instance=ExtResource("3_float")]
+
+[node name="FishShadow" parent="." instance=ExtResource("4_shadow")]
+visible = false
+
+[node name="UnderwaterCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -8)
+fov = 58.0
+near = 0.02
+far = 300.0
+
+[node name="FishingBait" type="Node3D" parent="." node_paths=PackedStringArray("bobber", "controller", "environment")]
+script = ExtResource("14_bait")
+bobber = NodePath("../FishingFloat")
+controller = NodePath("../FishingController")
+environment = NodePath("../UnderwaterEnvironment")
+
+[node name="FishPopulation" type="Node3D" parent="." node_paths=PackedStringArray("controller", "bait", "environment", "clock")]
+script = ExtResource("15_population")
+controller = NodePath("../FishingController")
+bait = NodePath("../FishingBait")
+environment = NodePath("../UnderwaterEnvironment")
+species = Array[ExtResource("8_fish_data")]([ExtResource("9_nila"), ExtResource("10_purba"), ExtResource("18_wader")])
+clock = NodePath("../GameClock")
+
+[node name="FishActivityIndicators" type="Node3D" parent="." node_paths=PackedStringArray("population", "controller", "audio")]
+script = ExtResource("22_indicators")
+population = NodePath("../FishPopulation")
+controller = NodePath("../FishingController")
+audio = NodePath("../FishingAudio")
+
+[node name="FishingLine" type="MeshInstance3D" parent="." node_paths=PackedStringArray("rod", "bobber", "controller")]
+script = ExtResource("5_line")
+rod = NodePath("../FishingRig/FishingCamera/RodMount/FishingRod")
+bobber = NodePath("../FishingFloat")
+controller = NodePath("../FishingController")
+
+[node name="FishingController" type="Node" parent="." node_paths=PackedStringArray("rod", "bobber", "fish_shadow", "cast_reference", "fish_ai", "clock")]
+script = ExtResource("6_controller")
+config = ExtResource("7_config")
+fish_pool = Array[ExtResource("8_fish_data")]([ExtResource("9_nila"), ExtResource("10_purba")])
+rod = NodePath("../FishingRig/FishingCamera/RodMount/FishingRod")
+bobber = NodePath("../FishingFloat")
+fish_shadow = NodePath("../FishShadow")
+cast_reference = NodePath("../FishingRig")
+fish_ai = NodePath("../FishPopulation")
+clock = NodePath("../GameClock")
+
+[node name="CastAimMarker" type="Node3D" parent="." node_paths=PackedStringArray("controller")]
+script = ExtResource("21_aim")
+controller = NodePath("../FishingController")
+
+[node name="FishingAudio" type="Node" parent="." node_paths=PackedStringArray("controller")]
+script = ExtResource("11_audio")
+controller = NodePath("../FishingController")
+
+[node name="CameraDirector" type="Node" parent="." node_paths=PackedStringArray("controller", "surface_camera", "underwater_camera", "bait", "population", "environment", "sun", "audio", "day_lighting")]
+script = ExtResource("16_director")
+controller = NodePath("../FishingController")
+surface_camera = NodePath("../FishingRig/FishingCamera")
+underwater_camera = NodePath("../UnderwaterCamera")
+bait = NodePath("../FishingBait")
+population = NodePath("../FishPopulation")
+environment = NodePath("../UnderwaterEnvironment")
+underwater_look = ExtResource("17_look")
+sun = NodePath("../Sun")
+audio = NodePath("../FishingAudio")
+day_lighting = NodePath("../DayNightLighting")
+
+[node name="FishingUI" parent="." node_paths=PackedStringArray("controller", "camera_director", "clock") instance=ExtResource("12_ui")]
+controller = NodePath("../FishingController")
+camera_director = NodePath("../CameraDirector")
+clock = NodePath("../GameClock")
+
+[node name="FishingSite" type="Node3D" parent="." node_paths=PackedStringArray("controller", "population", "underwater", "fishing_rig", "world_environment", "day_lighting", "camera_director", "audio", "indicators", "clock")]
+script = ExtResource("25_site")
+location = ExtResource("27_jambidan")
+catalog = ExtResource("26_catalog")
+controller = NodePath("../FishingController")
+population = NodePath("../FishPopulation")
+underwater = NodePath("../UnderwaterEnvironment")
+fishing_rig = NodePath("../FishingRig")
+world_environment = NodePath("../WorldEnvironment")
+day_lighting = NodePath("../DayNightLighting")
+camera_director = NodePath("../CameraDirector")
+audio = NodePath("../FishingAudio")
+indicators = NodePath("../FishActivityIndicators")
+clock = NodePath("../GameClock")

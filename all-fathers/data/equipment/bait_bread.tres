@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BaitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/equipment/bait_data.gd" id="1_bait"]
+
+[resource]
+script = ExtResource("1_bait")
+bait_type = 1
+attraction = 1.0
+species_attraction = {
+&"ikan_nila": 1.1,
+&"ikan_wader": 1.15,
+&"lapisbaja_purba": 0.85
+}
+preferred_style = 1
+technique_hint = "Cast and leave it still. Moving it breaks it up."
+icon_color = Color(0.9, 0.76, 0.5, 1)
+base_appeal = 36.0
+still_appeal = 16.0
+still_settle_time = 2.0
+still_fade_time = 45.0
+still_fade_floor = 0.5
+twitch_appeal = -10.0
+twitch_overwork = 0.0
+retrieve_appeal = -18.0
+retrieve_fatigue_time = 4.0
+pause_bonus = 0.0
+pause_window = 2.5
+movement_sensitivity = 1.5
+id = &"bread"
+display_name = "Bread"
+local_name = "Roti"
+description = "A soft pinch of bread that sinks slowly and leaves a cloud of crumbs. Falls apart when it is jerked around."

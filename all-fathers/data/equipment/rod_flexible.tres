@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RodData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/equipment/rod_data.gd" id="1_rod"]
+
+[resource]
+script = ExtResource("1_rod")
+rod_strength = 0.3
+rod_flexibility = 0.9
+control_efficiency = 0.65
+max_line_load_modifier = 0.9
+summary = "Soaks up surges and runs. Weak lift on heavy fish, longer fights."
+icon_color = Color(0.46, 0.66, 0.36, 1)
+id = &"flexible"
+display_name = "Flexible Rod"
+local_name = "Joran lentur"
+description = "A soft, whippy blank that bends deep into the cork. Forgiving when a fish bolts, but slow to wear a big one down."

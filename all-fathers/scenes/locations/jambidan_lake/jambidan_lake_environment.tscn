@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/location/location_environment.gd" id="1_env"]
+[ext_resource type="PackedScene" path="res://scenes/environment/lake/lake_environment.tscn" id="2_lake"]
+[ext_resource type="Script" path="res://scripts/world/dock_lantern.gd" id="3_lantern"]
+[ext_resource type="Script" path="res://scripts/world/lake_trash.gd" id="4_trash"]
+
+[node name="JambidanLakeEnvironment" type="Node3D" node_paths=PackedStringArray("angler_spot", "solid_objects", "lily_pad_parent", "batch_roots")]
+script = ExtResource("1_env")
+angler_spot = NodePath("AnglerSpot")
+solid_objects = [NodePath("Lake/Jetty")]
+lily_pad_parent = NodePath("Lake/Shallows")
+batch_roots = [NodePath("Lake/Trees"), NodePath("Lake/Shallows")]
+
+[node name="Lake" parent="." instance=ExtResource("2_lake")]
+
+[node name="DockLanterns" type="Node3D" parent="."]
+
+[node name="LanternFront" type="Node3D" parent="DockLanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.75, 0.2)
+script = ExtResource("3_lantern")
+
+[node name="LanternBack" type="Node3D" parent="DockLanterns"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.85, 0.75, 5)
+script = ExtResource("3_lantern")
+max_energy = 1.2
+light_range = 5.0
+
+[node name="LakeTrash" type="Node3D" parent="."]
+script = ExtResource("4_trash")
+
+[node name="AnglerSpot" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.17, 3)

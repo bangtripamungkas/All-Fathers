@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/fish_fin.gdshader" id="1_evclb"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_evclb")
+shader_parameter/head_z = 0.2
+shader_parameter/tail_z = -0.2
+shader_parameter/wave_count = 0.75
+shader_parameter/wave_start = 0.45
+shader_parameter/wave_amplitude = 0.075
+shader_parameter/head_yaw = 0.07
+shader_parameter/turn_curve = null
+shader_parameter/pectoral_swing = 0.3
+shader_parameter/fin_ripple = null
+shader_parameter/jaw_drop = 0.008
+shader_parameter/morph_head = null
+shader_parameter/morph_back = null
+shader_parameter/morph_peduncle = null
+shader_parameter/morph_fins = null
+shader_parameter/base_color = Color(0.86, 0.5, 0.16, 1)
+shader_parameter/edge_color = Color(0.92, 0.36, 0.12, 1)
+shader_parameter/ray_color = Color(0.6, 0.32, 0.1, 1)
+shader_parameter/ray_count = 16.0
+shader_parameter/ray_strength = null
+shader_parameter/stripe_color = null
+shader_parameter/stripe_count = null
+shader_parameter/tail_stripes = null
+shader_parameter/dorsal_spots = null
+shader_parameter/translucency = 0.35
+shader_parameter/edge_raggedness = 0.05
+shader_parameter/roughness_value = null

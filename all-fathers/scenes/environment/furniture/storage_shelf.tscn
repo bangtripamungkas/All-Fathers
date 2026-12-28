@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/storage_shelf.res" id="1_2nyin"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pk0kc"]
+size = Vector3(1.22, 1.8, 0.46)
+
+[node name="StorageShelf" type="StaticBody3D" unique_id=1496774956]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1970846854]
+mesh = ExtResource("1_2nyin")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=254798230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_pk0kc")

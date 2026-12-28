@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/fish_fin.gdshader" id="1_6cdsd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6cdsd")
+shader_parameter/head_z = 0.3
+shader_parameter/tail_z = -0.3
+shader_parameter/wave_count = 0.8
+shader_parameter/wave_start = 0.4
+shader_parameter/wave_amplitude = 0.08
+shader_parameter/head_yaw = 0.06
+shader_parameter/turn_curve = null
+shader_parameter/pectoral_swing = 0.25
+shader_parameter/fin_ripple = null
+shader_parameter/jaw_drop = 0.01
+shader_parameter/morph_head = null
+shader_parameter/morph_back = null
+shader_parameter/morph_peduncle = null
+shader_parameter/morph_fins = null
+shader_parameter/base_color = Color(0.34, 0.36, 0.4, 1)
+shader_parameter/edge_color = Color(0.22, 0.24, 0.28, 1)
+shader_parameter/ray_color = Color(0.2, 0.21, 0.24, 1)
+shader_parameter/ray_count = 14.0
+shader_parameter/ray_strength = null
+shader_parameter/stripe_color = null
+shader_parameter/stripe_count = null
+shader_parameter/tail_stripes = null
+shader_parameter/dorsal_spots = null
+shader_parameter/translucency = 0.4
+shader_parameter/edge_raggedness = 0.03
+shader_parameter/roughness_value = null

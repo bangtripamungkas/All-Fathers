@@ -1,0 +1,597 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/floor_material.tres" id="1_floor_material"]
+[ext_resource type="Material" path="res://assets/materials/tile_living_material.tres" id="2_tile_living_material"]
+[ext_resource type="Material" path="res://assets/materials/tile_kitchen_material.tres" id="3_tile_kitchen_material"]
+[ext_resource type="Material" path="res://assets/materials/tile_terrace_material.tres" id="4_tile_terrace_material"]
+[ext_resource type="Material" path="res://assets/materials/concrete_material.tres" id="5_concrete_material"]
+[ext_resource type="Material" path="res://assets/materials/wall_material.tres" id="6_wall_material"]
+[ext_resource type="Material" path="res://assets/materials/prop_material.tres" id="7_prop_material"]
+[ext_resource type="Material" path="res://assets/materials/wood_dark_material.tres" id="8_wood_dark_material"]
+[ext_resource type="Material" path="res://assets/materials/fence_material.tres" id="9_fence_material"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/window.tscn" id="10_window"]
+[ext_resource type="Material" path="res://assets/materials/rug_material.tres" id="11_rug_material"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/tv_set.tscn" id="12_tv_set"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/coffee_table.tscn" id="13_coffee_table"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/sofa.tscn" id="14_sofa"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/potted_plant.tscn" id="15_potted_plant"]
+[ext_resource type="Material" path="res://assets/materials/cushion_material.tres" id="16_cushion_material"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/refrigerator.tscn" id="17_refrigerator"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/stove_counter.tscn" id="18_stove_counter"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/sink_counter.tscn" id="19_sink_counter"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/kitchen_counter.tscn" id="20_kitchen_counter"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/dining_table.tscn" id="21_dining_table"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/dining_chair.tscn" id="22_dining_chair"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/water_dispenser.tscn" id="23_water_dispenser"]
+[ext_resource type="Material" path="res://assets/materials/black_plastic_material.tres" id="24_black_plastic_material"]
+[ext_resource type="Material" path="res://assets/materials/appliance_white_material.tres" id="25_appliance_white_material"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/front_door.tscn" id="26_front_door"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/shoe_rack.tscn" id="27_shoe_rack"]
+[ext_resource type="Material" path="res://assets/materials/doormat_material.tres" id="28_doormat_material"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/computer_desk.tscn" id="i1_desk"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/dining_chair.tscn" id="i2_chair"]
+[ext_resource type="Script" path="res://scripts/interactions/seat_interaction.gd" id="i3_seat"]
+[ext_resource type="Script" path="res://scripts/interactions/tv_interaction.gd" id="i4_tv"]
+[ext_resource type="Script" path="res://scripts/interactions/fridge_interaction.gd" id="i5_fridge"]
+[ext_resource type="Script" path="res://scripts/interactions/computer_interaction.gd" id="i6_computer"]
+[ext_resource type="Material" path="res://assets/materials/tv_screen_on_material.tres" id="i7_tv_on"]
+[ext_resource type="Material" path="res://assets/materials/monitor_screen_on_material.tres" id="i8_monitor_on"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fridge_inventory_panel.tscn" id="i9_fridge_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/computer_screen.tscn" id="i10_computer_panel"]
+[ext_resource type="PackedScene" path="res://scenes/environment/furniture/fishing_gear.tscn" id="f1_gear"]
+[ext_resource type="Script" path="res://scripts/interactions/fishing_trip_interaction.gd" id="f2_scene_change"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fishing_destination_panel.tscn" id="f3_destination_panel"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("1_floor_material")
+size = Vector3(34, 0.5, 34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(34, 0.5, 34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_tile_living_material")
+size = Vector3(12, 0.02, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("2_tile_living_material")
+size = Vector3(6, 0.02, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("3_tile_kitchen_material")
+size = Vector3(6, 0.02, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("4_tile_terrace_material")
+size = Vector3(4.7, 0.02, 2.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("5_concrete_material")
+size = Vector3(0.7, 0.03, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("6_wall_material")
+size = Vector3(12.4, 2.8, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(12.4, 2.8, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("6_wall_material")
+size = Vector3(0.2, 2.8, 10.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(0.2, 2.8, 10.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+material = ExtResource("6_wall_material")
+size = Vector3(0.2, 0.6, 10.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(0.2, 0.6, 10.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+material = ExtResource("6_wall_material")
+size = Vector3(9.2, 0.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
+size = Vector3(9.2, 0.6, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+material = ExtResource("6_wall_material")
+size = Vector3(2.2, 0.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_17"]
+size = Vector3(2.2, 0.6, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+material = ExtResource("6_wall_material")
+size = Vector3(3.4, 1.1, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_19"]
+size = Vector3(3.4, 1.1, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+material = ExtResource("6_wall_material")
+size = Vector3(0.15, 1.1, 2.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_21"]
+size = Vector3(0.15, 1.1, 2.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+material = ExtResource("7_prop_material")
+size = Vector3(3.4, 0.05, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+material = ExtResource("7_prop_material")
+size = Vector3(0.2, 0.05, 2.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+material = ExtResource("8_wood_dark_material")
+size = Vector3(12, 0.1, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+material = ExtResource("8_wood_dark_material")
+size = Vector3(0.02, 0.1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+material = ExtResource("9_fence_material")
+size = Vector3(0.15, 1, 15.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_27"]
+size = Vector3(0.15, 1, 15.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28"]
+material = ExtResource("9_fence_material")
+size = Vector3(16.35, 1, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_29"]
+size = Vector3(16.35, 1, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+material = ExtResource("9_fence_material")
+size = Vector3(0.15, 1, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_31"]
+size = Vector3(0.15, 1, 4.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+material = ExtResource("9_fence_material")
+size = Vector3(3.8, 1, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_33"]
+size = Vector3(3.8, 1, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_34"]
+material = ExtResource("11_rug_material")
+size = Vector3(2.4, 0.01, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_35"]
+material = ExtResource("8_wood_dark_material")
+size = Vector3(0.03, 0.45, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36"]
+material = ExtResource("16_cushion_material")
+size = Vector3(0.031, 0.35, 0.7)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_37"]
+material = ExtResource("24_black_plastic_material")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.04
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_38"]
+material = ExtResource("25_appliance_white_material")
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.045
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_39"]
+material = ExtResource("24_black_plastic_material")
+size = Vector3(0.02, 0.1, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_40"]
+material = ExtResource("24_black_plastic_material")
+size = Vector3(0.12, 0.015, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_41"]
+material = ExtResource("28_doormat_material")
+size = Vector3(0.9, 0.015, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_42"]
+material = ExtResource("28_doormat_material")
+size = Vector3(0.8, 0.015, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zone_sofa"]
+size = Vector3(2, 1.2, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zone_tv"]
+size = Vector3(2.2, 1.5, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zone_fridge"]
+size = Vector3(1, 1.5, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zone_computer"]
+size = Vector3(1.4, 1.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zone_fishing"]
+size = Vector3(1, 1.5, 0.9)
+
+[node name="House" type="Node3D"]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="GrassMesh" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.25, 2)
+mesh = SubResource("BoxMesh_1")
+
+[node name="GrassCollision" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.25, 2)
+shape = SubResource("BoxShape3D_2")
+
+[node name="Floors" type="Node3D" parent="."]
+
+[node name="FrontTiles" type="MeshInstance3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+mesh = SubResource("BoxMesh_3")
+
+[node name="DiningTiles" type="MeshInstance3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2.5)
+mesh = SubResource("BoxMesh_4")
+
+[node name="KitchenTiles" type="MeshInstance3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2.5)
+mesh = SubResource("BoxMesh_5")
+
+[node name="TerraceTiles" type="MeshInstance3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 0, 6.3)
+mesh = SubResource("BoxMesh_6")
+
+[node name="SteppingStone" type="MeshInstance3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 7.9)
+mesh = SubResource("BoxMesh_7")
+
+[node name="SteppingStone2" type="MeshInstance3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 8.6)
+mesh = SubResource("BoxMesh_7")
+
+[node name="SteppingStone3" type="MeshInstance3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 9.3)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Walls" type="StaticBody3D" parent="."]
+
+[node name="NorthMesh" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -5.1)
+mesh = SubResource("BoxMesh_8")
+
+[node name="NorthCollision" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -5.1)
+shape = SubResource("BoxShape3D_9")
+
+[node name="WestMesh" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.4, 0.1)
+mesh = SubResource("BoxMesh_10")
+
+[node name="WestCollision" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.4, 0.1)
+shape = SubResource("BoxShape3D_11")
+
+[node name="EastMesh" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 0.3, 0.1)
+mesh = SubResource("BoxMesh_12")
+
+[node name="EastCollision" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 0.3, 0.1)
+shape = SubResource("BoxShape3D_13")
+
+[node name="SouthLeftMesh" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.3, 5.1)
+mesh = SubResource("BoxMesh_14")
+
+[node name="SouthLeftCollision" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.3, 5.1)
+shape = SubResource("BoxShape3D_15")
+
+[node name="SouthRightMesh" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0.3, 5.1)
+mesh = SubResource("BoxMesh_16")
+
+[node name="SouthRightCollision" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0.3, 5.1)
+shape = SubResource("BoxShape3D_17")
+
+[node name="KitchenDividerMesh" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0.55, 0)
+mesh = SubResource("BoxMesh_18")
+
+[node name="KitchenDividerCollision" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0.55, 0)
+shape = SubResource("BoxShape3D_19")
+
+[node name="EntranceDividerMesh" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 3.7)
+mesh = SubResource("BoxMesh_20")
+
+[node name="EntranceDividerCollision" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 3.7)
+shape = SubResource("BoxShape3D_21")
+
+[node name="KitchenDividerCap" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 1.125, 0)
+mesh = SubResource("BoxMesh_22")
+
+[node name="EntranceDividerCap" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 3.7)
+mesh = SubResource("BoxMesh_23")
+
+[node name="NorthBaseboard" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -4.99)
+mesh = SubResource("BoxMesh_24")
+
+[node name="WestBaseboard" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.99, 0.05, 0)
+mesh = SubResource("BoxMesh_25")
+
+[node name="Fence" type="StaticBody3D" parent="."]
+
+[node name="EastMesh" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.5, 2.4)
+mesh = SubResource("BoxMesh_26")
+
+[node name="EastCollision" type="CollisionShape3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.5, 2.4)
+shape = SubResource("BoxShape3D_27")
+
+[node name="SouthMesh" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.5, 10)
+mesh = SubResource("BoxMesh_28")
+
+[node name="SouthCollision" type="CollisionShape3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.5, 10)
+shape = SubResource("BoxShape3D_29")
+
+[node name="WestMesh" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.5, 7.6)
+mesh = SubResource("BoxMesh_30")
+
+[node name="WestCollision" type="CollisionShape3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.5, 7.6)
+shape = SubResource("BoxShape3D_31")
+
+[node name="NorthMesh" type="MeshInstance3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0.5, -5.2)
+mesh = SubResource("BoxMesh_32")
+
+[node name="NorthCollision" type="CollisionShape3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0.5, -5.2)
+shape = SubResource("BoxShape3D_33")
+
+[node name="Windows" type="Node3D" parent="."]
+
+[node name="KitchenWindow" parent="Windows" instance=ExtResource("10_window")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.55, -4.99)
+
+[node name="DiningWindow" parent="Windows" instance=ExtResource("10_window")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, -4.99)
+
+[node name="LivingWindow" parent="Windows" instance=ExtResource("10_window")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.99, 1.5, 4.3)
+
+[node name="KitchenSideWindow" parent="Windows" instance=ExtResource("10_window")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.99, 1.5, -2)
+
+[node name="LivingRoom" type="Node3D" parent="."]
+
+[node name="Rug" type="MeshInstance3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0.016, 2.6)
+mesh = SubResource("BoxMesh_34")
+
+[node name="TVSet" parent="LivingRoom" instance=ExtResource("12_tv_set")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.75, 0, 2.6)
+
+[node name="CoffeeTable" parent="LivingRoom" instance=ExtResource("13_coffee_table")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.7, 0, 2.6)
+
+[node name="Sofa" parent="LivingRoom" instance=ExtResource("14_sofa")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.9, 0, 2.6)
+
+[node name="Plant" parent="LivingRoom" instance=ExtResource("15_potted_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 0, 4.55)
+
+[node name="FamilyPhotoFrame" type="MeshInstance3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.985, 1.95, 2.6)
+mesh = SubResource("BoxMesh_35")
+
+[node name="FamilyPhoto" type="MeshInstance3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.98, 1.95, 2.6)
+mesh = SubResource("BoxMesh_36")
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="Refrigerator" parent="Kitchen" instance=ExtResource("17_refrigerator")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -4.65)
+
+[node name="StoveCounter" parent="Kitchen" instance=ExtResource("18_stove_counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -4.7)
+
+[node name="SinkCounter" parent="Kitchen" instance=ExtResource("19_sink_counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -4.7)
+
+[node name="KitchenCounter" parent="Kitchen" instance=ExtResource("20_kitchen_counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -4.7)
+
+[node name="Dining" type="Node3D" parent="."]
+
+[node name="DiningTable" parent="Dining" instance=ExtResource("21_dining_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2.5)
+
+[node name="ChairNorthWest" parent="Dining" instance=ExtResource("22_dining_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -3.25)
+
+[node name="ChairNorthEast" parent="Dining" instance=ExtResource("22_dining_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -3.25)
+
+[node name="ChairSouthWest" parent="Dining" instance=ExtResource("22_dining_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.6, 0, -1.75)
+
+[node name="ChairSouthEast" parent="Dining" instance=ExtResource("22_dining_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.4, 0, -1.75)
+
+[node name="WaterDispenser" parent="Dining" instance=ExtResource("23_water_dispenser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -4.75)
+
+[node name="WallClockRim" type="MeshInstance3D" parent="Dining"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1, 2.15, -4.98)
+mesh = SubResource("CylinderMesh_37")
+
+[node name="WallClockFace" type="MeshInstance3D" parent="Dining"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1, 2.15, -4.975)
+mesh = SubResource("CylinderMesh_38")
+
+[node name="ClockHourHand" type="MeshInstance3D" parent="Dining"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.19, -4.95)
+mesh = SubResource("BoxMesh_39")
+
+[node name="ClockMinuteHand" type="MeshInstance3D" parent="Dining"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 2.15, -4.95)
+mesh = SubResource("BoxMesh_40")
+
+[node name="Entrance" type="Node3D" parent="."]
+
+[node name="FrontDoor" parent="Entrance" instance=ExtResource("26_front_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 5.1)
+
+[node name="ShoeRack" parent="Entrance" instance=ExtResource("27_shoe_rack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 5.4)
+
+[node name="TerracePlant" parent="Entrance" instance=ExtResource("15_potted_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, 5.65)
+
+[node name="HallPlant" parent="Entrance" instance=ExtResource("15_potted_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 0, 4.55)
+
+[node name="OutsideDoormat" type="MeshInstance3D" parent="Entrance"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.018, 5.65)
+mesh = SubResource("BoxMesh_41")
+
+[node name="InsideDoormat" type="MeshInstance3D" parent="Entrance"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.018, 4.6)
+mesh = SubResource("BoxMesh_42")
+
+[node name="ComputerDesk" parent="Entrance" instance=ExtResource("i1_desk")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.4, 0, 3.6)
+
+[node name="DeskChair" parent="Entrance" instance=ExtResource("i2_chair")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.95, 0, 3.6)
+
+[node name="SitInteraction" type="Area3D" parent="LivingRoom/Sofa" node_paths=PackedStringArray("seat_point", "stand_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.75)
+script = ExtResource("i3_seat")
+display_name = "Sofa"
+start_prompt = "sit down"
+stop_prompt = "stand up"
+active_description = "Bapak sinks into the sofa and lets out a long, satisfied sigh."
+seat_point = NodePath("SeatPoint")
+stand_point = NodePath("StandPoint")
+
+[node name="Zone" type="CollisionShape3D" parent="LivingRoom/Sofa/SitInteraction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_zone_sofa")
+
+[node name="SeatPoint" type="Marker3D" parent="LivingRoom/Sofa/SitInteraction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
+
+[node name="StandPoint" type="Marker3D" parent="LivingRoom/Sofa/SitInteraction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+
+[node name="TVInteraction" type="Area3D" parent="LivingRoom/TVSet" node_paths=PackedStringArray("screen", "glow_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+script = ExtResource("i4_tv")
+display_name = "Television"
+start_prompt = "turn on the TV"
+stop_prompt = "turn off the TV"
+active_description = "The TV is on. Bapak's favourite sinetron is playing."
+inactive_description = "The TV is off. Peace and quiet."
+holds_player = false
+screen = NodePath("../TVScreen")
+screen_on_material = ExtResource("i7_tv_on")
+glow_light = NodePath("ScreenGlow")
+
+[node name="Zone" type="CollisionShape3D" parent="LivingRoom/TVSet/TVInteraction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_zone_tv")
+
+[node name="ScreenGlow" type="OmniLight3D" parent="LivingRoom/TVSet/TVInteraction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.6)
+visible = false
+light_color = Color(0.62, 0.75, 1, 1)
+light_energy = 0.8
+omni_range = 2.6
+
+[node name="FridgeInteraction" type="Area3D" parent="Kitchen/Refrigerator" node_paths=PackedStringArray("interior_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+script = ExtResource("i5_fridge")
+display_name = "Refrigerator"
+start_prompt = "open the fridge"
+stop_prompt = "close the fridge"
+active_description = "Cold air spills out. Bapak checks what is left for dinner."
+panel_scene = ExtResource("i9_fridge_panel")
+door_paths = Array[NodePath]([NodePath("../FridgeDoor"), NodePath("../FridgeHandle"), NodePath("../Magnet"), NodePath("../Magnet2")])
+hinge_position = Vector3(-0.34, 0, 0.325)
+interior_light = NodePath("FridgeLight")
+food_items = PackedStringArray("Telur (eggs) x6", "Tempe x2", "Tahu (tofu) x5", "Bayam (spinach) 1 bunch", "Sambal 1 bottle", "Es teh manis (iced tea) x1", "Leftover rice 1 plate")
+
+[node name="Zone" type="CollisionShape3D" parent="Kitchen/Refrigerator/FridgeInteraction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_zone_fridge")
+
+[node name="FridgeLight" type="OmniLight3D" parent="Kitchen/Refrigerator/FridgeInteraction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.45)
+visible = false
+light_color = Color(0.85, 0.93, 1, 1)
+light_energy = 0.7
+omni_range = 1.6
+
+[node name="ComputerInteraction" type="Area3D" parent="Entrance/ComputerDesk" node_paths=PackedStringArray("seat_point", "stand_point", "screen")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+script = ExtResource("i6_computer")
+display_name = "Computer"
+start_prompt = "use the computer"
+stop_prompt = "stand up"
+active_description = "Bapak sits down at the computer. Time to check the news... and maybe one round of Solitaire."
+panel_scene = ExtResource("i10_computer_panel")
+seat_point = NodePath("SeatPoint")
+stand_point = NodePath("StandPoint")
+screen = NodePath("../MonitorScreen")
+screen_on_material = ExtResource("i8_monitor_on")
+
+[node name="Zone" type="CollisionShape3D" parent="Entrance/ComputerDesk/ComputerInteraction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_zone_computer")
+
+[node name="SeatPoint" type="Marker3D" parent="Entrance/ComputerDesk/ComputerInteraction"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.4)
+
+[node name="StandPoint" type="Marker3D" parent="Entrance/ComputerDesk/ComputerInteraction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+
+[node name="FishingGear" parent="Entrance" instance=ExtResource("f1_gear")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0, 5.45)
+
+[node name="GoFishingInteraction" type="Area3D" parent="Entrance/FishingGear"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.8)
+script = ExtResource("f2_scene_change")
+display_name = "Fishing Gear"
+start_prompt = "choose where to go fishing"
+stop_prompt = "stay home"
+active_description = "Where shall Bapak fish today?"
+panel_scene = ExtResource("f3_destination_panel")
+
+[node name="Zone" type="CollisionShape3D" parent="Entrance/FishingGear/GoFishingInteraction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_zone_fishing")

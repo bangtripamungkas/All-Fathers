@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BaitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/equipment/bait_data.gd" id="1_bait"]
+
+[resource]
+script = ExtResource("1_bait")
+bait_type = 4
+attraction = 1.0
+species_attraction = {
+&"lapisbaja_purba": 1.15
+}
+preferred_style = 0
+technique_hint = "Keep it moving: a steady retrieve or even twitches, with short pauses."
+icon_color = Color(0.72, 0.8, 0.88, 1)
+base_appeal = 35.0
+still_appeal = -2.0
+still_settle_time = 1.0
+still_fade_time = 10.0
+still_fade_floor = 1.0
+twitch_appeal = 10.0
+twitch_overwork = 0.5
+retrieve_appeal = 32.0
+retrieve_fatigue_time = 12.0
+pause_bonus = 14.0
+pause_window = 1.5
+movement_sensitivity = 1.0
+retrieve_speed_ideal = 0.7
+retrieve_speed_tolerance = 0.5
+retrieve_speed_floor = 0.3
+rhythm_appeal = 10.0
+stale_penalty = 24.0
+motion_visibility = 0.9
+stale_start = 2.0
+stale_time = 10.0
+id = &"lure"
+display_name = "Artificial Lure"
+local_name = "Umpan tiruan"
+description = "A small metal spinner that flashes when it moves. Dead in the water when left still."

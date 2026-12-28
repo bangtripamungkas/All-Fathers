@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/fish_textured_fin.gdshader" id="1_djlx1"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish/ikan_mujair_albedo.png" id="2_ef1xf"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish/ikan_mujair_normal.png" id="3_m2g1p"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish/ikan_mujair_orm.png" id="4_4nanr"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_djlx1")
+shader_parameter/head_z = 0.125
+shader_parameter/tail_z = -0.125
+shader_parameter/wave_count = 0.85
+shader_parameter/wave_start = 0.5
+shader_parameter/wave_amplitude = 0.09
+shader_parameter/head_yaw = 0.1
+shader_parameter/turn_curve = null
+shader_parameter/pectoral_swing = 0.35
+shader_parameter/fin_ripple = null
+shader_parameter/jaw_drop = 0.004
+shader_parameter/morph_head = null
+shader_parameter/morph_back = null
+shader_parameter/morph_peduncle = null
+shader_parameter/morph_fins = null
+shader_parameter/albedo_texture = ExtResource("2_ef1xf")
+shader_parameter/normal_texture = ExtResource("3_m2g1p")
+shader_parameter/orm_texture = ExtResource("4_4nanr")
+shader_parameter/tint = null
+shader_parameter/normal_strength = null
+shader_parameter/roughness_scale = null
+shader_parameter/translucency = 0.35

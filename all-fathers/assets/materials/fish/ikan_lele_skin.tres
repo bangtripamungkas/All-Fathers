@@ -1,0 +1,32 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/fish_textured_body.gdshader" id="1_0i1ij"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish/ikan_lele_albedo.png" id="2_e6sg2"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish/ikan_lele_normal.png" id="3_4wqly"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish/ikan_lele_orm.png" id="4_bc3ep"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0i1ij")
+shader_parameter/head_z = 0.175
+shader_parameter/tail_z = -0.175
+shader_parameter/wave_count = 1.25
+shader_parameter/wave_start = 0.18
+shader_parameter/wave_amplitude = 0.11
+shader_parameter/head_yaw = 0.12
+shader_parameter/turn_curve = null
+shader_parameter/pectoral_swing = 0.25
+shader_parameter/fin_ripple = 0.09
+shader_parameter/jaw_drop = 0.004
+shader_parameter/morph_head = null
+shader_parameter/morph_back = null
+shader_parameter/morph_peduncle = null
+shader_parameter/morph_fins = null
+shader_parameter/albedo_texture = ExtResource("2_e6sg2")
+shader_parameter/normal_texture = ExtResource("3_4wqly")
+shader_parameter/orm_texture = ExtResource("4_bc3ep")
+shader_parameter/tint = null
+shader_parameter/normal_strength = null
+shader_parameter/roughness_scale = null
+shader_parameter/sheen_color = Color(0.62, 0.64, 0.68, 1)
+shader_parameter/sheen_strength = 0.16

@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/fish_eye.gdshader" id="1_v2odo"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_v2odo")
+shader_parameter/head_z = 0.11
+shader_parameter/tail_z = -0.11
+shader_parameter/wave_count = 0.9
+shader_parameter/wave_start = 0.45
+shader_parameter/wave_amplitude = 0.1
+shader_parameter/head_yaw = 0.1
+shader_parameter/turn_curve = null
+shader_parameter/pectoral_swing = 0.35
+shader_parameter/fin_ripple = null
+shader_parameter/jaw_drop = 0.003
+shader_parameter/morph_head = null
+shader_parameter/morph_back = null
+shader_parameter/morph_peduncle = null
+shader_parameter/morph_fins = null
+shader_parameter/iris_color = Color(0.9, 0.85, 0.65, 1)
+shader_parameter/iris_inner_color = Color(0.5, 0.45, 0.3, 1)
+shader_parameter/rim_color = null
+shader_parameter/pupil_size = null
+shader_parameter/iris_size = null
+shader_parameter/glow = null

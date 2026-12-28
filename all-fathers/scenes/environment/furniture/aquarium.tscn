@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/aquarium.res" id="1_2ddbu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/home/aquarium_fish.res" id="2_e3dn0"]
+[ext_resource type="Script" path="res://scripts/world/swimming_school.gd" id="3_nl0tu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w0elj"]
+size = Vector3(1.22, 1.35, 0.46)
+
+[node name="Aquarium" type="StaticBody3D" unique_id=305285431]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1051434529]
+mesh = ExtResource("1_2ddbu")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1564063348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("BoxShape3D_w0elj")
+
+[node name="FishSchool" type="MeshInstance3D" parent="." unique_id=1395622915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, 0)
+cast_shadow = 0
+mesh = ExtResource("2_e3dn0")
+script = ExtResource("3_nl0tu")
+radius = Vector3(0.1, 0.04, 0.03)

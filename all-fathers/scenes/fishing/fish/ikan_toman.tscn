@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_model.gd" id="1_pux85"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish/ikan_toman.res" id="2_s88ew"]
+
+[node name="Toman" type="Node3D" unique_id=1278459130]
+script = ExtResource("1_pux85")
+idle_tail_frequency = 0.8
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=513604139]
+mesh = ExtResource("2_s88ew")
+
+[node name="Mouth" type="Marker3D" parent="." unique_id=1807855007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.003, 0.392)

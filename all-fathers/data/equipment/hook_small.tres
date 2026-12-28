@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HookData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/equipment/hook_data.gd" id="1_hook"]
+
+[resource]
+script = ExtResource("1_hook")
+hook_size = 0
+hook_set_efficiency = 1.2
+hook_hold_strength = 0.75
+fish_size_affinity = Vector2(6, 28)
+summary = "Sets easily and quickly. Tears out of big fish."
+id = &"small"
+display_name = "Small Hook"
+local_name = "Kail kecil"
+description = "A fine, sharp wire hook. Small mouths take it without noticing."

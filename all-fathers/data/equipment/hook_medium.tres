@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HookData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/equipment/hook_data.gd" id="1_hook"]
+
+[resource]
+script = ExtResource("1_hook")
+hook_size = 1
+hook_set_efficiency = 1.0
+hook_hold_strength = 1.0
+fish_size_affinity = Vector2(10, 110)
+summary = "General-purpose. Fine on most fish, not ideal on giants."
+id = &"medium"
+display_name = "Medium Hook"
+local_name = "Kail sedang"
+description = "The everyday hook. Fits a tilapia's mouth well and holds most of what bites."

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/garden_lamp.res" id="1_wfchi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bsmck"]
+size = Vector3(0.18, 1.6, 0.18)
+
+[node name="GardenLamp" type="StaticBody3D" unique_id=1347358215]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=843284642]
+mesh = ExtResource("1_wfchi")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=515281450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_bsmck")

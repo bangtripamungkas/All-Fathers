@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_model.gd" id="1_ilw1k"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish/ikan_mujair.res" id="2_dng0e"]
+
+[node name="Mujair" type="Node3D" unique_id=650563438]
+script = ExtResource("1_ilw1k")
+idle_tail_frequency = 1.5
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=90403578]
+mesh = ExtResource("2_dng0e")
+
+[node name="Mouth" type="Marker3D" parent="." unique_id=1953930608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.1225)

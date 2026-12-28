@@ -1,0 +1,30 @@
+# Disc images: never part of this project
+*.bin
+*.cue
+*.iso
+
+# Godot cache and exported builds
+.godot/
+/build/
+*.apk
+*.aab
+
+# Signing keys and credentials
+*.keystore
+*.jks
+export_credentials.cfg
+.env
+
+# Blender scenes are rebuilt by the scripts in all-fathers/tools/
+# (they also store absolute paths from the machine that built them)
+*.blend
+*.blend1
+
+# Python, editor and OS files
+__pycache__/
+*.pyc
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini

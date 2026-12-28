@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BaitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/equipment/bait_data.gd" id="1_bait"]
+
+[resource]
+script = ExtResource("1_bait")
+bait_type = 0
+attraction = 1.0
+species_attraction = {}
+preferred_style = 2
+technique_hint = "Twitch, then pause - or let it rest and watch the float."
+icon_color = Color(0.78, 0.42, 0.42, 1)
+base_appeal = 38.0
+still_appeal = 8.0
+still_settle_time = 1.5
+still_fade_time = 25.0
+still_fade_floor = 0.3
+twitch_appeal = 16.0
+twitch_overwork = 0.8
+retrieve_appeal = 4.0
+retrieve_fatigue_time = 4.0
+pause_bonus = 10.0
+pause_window = 2.5
+movement_sensitivity = 1.0
+retrieve_speed_ideal = 0.3
+retrieve_speed_tolerance = 0.5
+retrieve_speed_floor = 0.0
+rhythm_appeal = 4.0
+motion_visibility = 0.2
+id = &"earthworm"
+display_name = "Earthworm"
+local_name = "Cacing tanah"
+description = "A fresh earthworm threaded on the hook. Every fish in the lake knows it. Works twitched or left to rest."

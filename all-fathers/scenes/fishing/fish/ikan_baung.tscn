@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_model.gd" id="1_pgib3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish/ikan_baung.res" id="2_2wm7t"]
+
+[node name="Baung" type="Node3D" unique_id=1015618511]
+script = ExtResource("1_pgib3")
+idle_tail_frequency = 1.2
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=11408788]
+mesh = ExtResource("2_2wm7t")
+
+[node name="Mouth" type="Marker3D" parent="." unique_id=945021773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.003, 0.196)

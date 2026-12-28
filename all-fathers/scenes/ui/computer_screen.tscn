@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/computer_screen.gd" id="1_screen"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bezel"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07, 0.07, 0.08, 0.97)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_desktop"]
+content_margin_left = 20.0
+content_margin_top = 18.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+bg_color = Color(0.14, 0.4, 0.46, 1)
+
+[node name="ComputerScreen" type="PanelContainer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -140.0
+offset_right = 310.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bezel")
+script = ExtResource("1_screen")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleBar" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBox/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+text = "BapakOS"
+
+[node name="Clock" type="Label" parent="VBox/TitleBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+text = "00:00"
+
+[node name="Desktop" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_desktop")
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Desktop"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Welcome" type="Label" parent="VBox/Desktop/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Selamat datang, Bapak!"
+
+[node name="Apps" type="GridContainer" parent="VBox/Desktop/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Email" type="Button" parent="VBox/Desktop/VBox/Apps"]
+custom_minimum_size = Vector2(250, 44)
+layout_mode = 2
+text = "Email"
+
+[node name="News" type="Button" parent="VBox/Desktop/VBox/Apps"]
+custom_minimum_size = Vector2(250, 44)
+layout_mode = 2
+text = "News"
+
+[node name="Calculator" type="Button" parent="VBox/Desktop/VBox/Apps"]
+custom_minimum_size = Vector2(250, 44)
+layout_mode = 2
+text = "Calculator"
+
+[node name="Solitaire" type="Button" parent="VBox/Desktop/VBox/Apps"]
+custom_minimum_size = Vector2(250, 44)
+layout_mode = 2
+text = "Solitaire"
+
+[node name="Status" type="Label" parent="VBox/Desktop/VBox"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.8, 1)
+text = "Click an app to open it."
+autowrap_mode = 3

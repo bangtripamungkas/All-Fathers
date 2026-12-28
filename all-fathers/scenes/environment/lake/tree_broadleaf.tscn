@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/bark_material.tres" id="1_bark_material"]
+[ext_resource type="Material" path="res://assets/materials/plant_material.tres" id="2_plant_material"]
+[ext_resource type="Material" path="res://assets/materials/leaf_light_material.tres" id="3_leaf_light_material"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("1_bark_material")
+top_radius = 0.18
+bottom_radius = 0.3
+height = 4
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+material = ExtResource("2_plant_material")
+radius = 1
+height = 2
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+material = ExtResource("3_leaf_light_material")
+radius = 1
+height = 2
+radial_segments = 10
+rings = 5
+
+[node name="TreeBroadleaf" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="Canopy" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.2, 0, 0, 0, 1.76, 0, 0, 0, 2.2, 0, 4.8, 0)
+mesh = SubResource("SphereMesh_2")
+
+[node name="Canopy2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.6, 0, 0, 0, 1.28, 0, 0, 0, 1.6, 1.2, 4.2, 0.6)
+mesh = SubResource("SphereMesh_3")
+
+[node name="Canopy3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.7, 0, 0, 0, 1.36, 0, 0, 0, 1.7, -1.1, 4.4, -0.5)
+mesh = SubResource("SphereMesh_2")
+
+[node name="Canopy4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.5, 0, 0, 0, 1.2, 0, 0, 0, 1.5, 0.2, 5.9, -0.3)
+mesh = SubResource("SphereMesh_3")

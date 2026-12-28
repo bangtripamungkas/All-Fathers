@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FishingConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fishing_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+max_charge_time = 1.5
+min_cast_power = 0.08
+min_cast_distance = 5.0
+max_cast_distance = 26.0
+cast_flight_time = 1.0
+cast_spread = 0.8
+bite_wait_min = 4.0
+bite_wait_max = 11.0
+approach_time = 3.0
+max_nibbles = 2
+bite_window = 1.6
+min_bite_window = 0.7
+reel_in_speed = 3.2
+tension_rise = 0.45
+tension_fall = 0.9
+surge_interval_min = 0.8
+surge_interval_max = 2.2
+surge_strength = 0.3
+escape_after_slack = 4.0

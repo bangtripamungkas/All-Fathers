@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_model.gd" id="1_xtkom"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish/ikan_mas.res" id="2_say30"]
+
+[node name="Mas" type="Node3D" unique_id=172847383]
+script = ExtResource("1_xtkom")
+idle_tail_frequency = 1.0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1264731779]
+mesh = ExtResource("2_say30")
+
+[node name="Mouth" type="Marker3D" parent="." unique_id=1895871803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.006, 0.196)

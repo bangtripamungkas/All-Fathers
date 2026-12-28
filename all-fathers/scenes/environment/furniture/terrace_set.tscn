@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/terrace_set.res" id="1_j6idj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e8qt0"]
+size = Vector3(1.9, 0.9, 0.7)
+
+[node name="TerraceSet" type="StaticBody3D" unique_id=1014122389]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=96397119]
+mesh = ExtResource("1_j6idj")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=641333066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_e8qt0")

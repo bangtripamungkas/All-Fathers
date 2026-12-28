@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/father_controller.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/father/pak_bambang.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/interactions/interaction_controller.gd" id="6_interaction"]
+[ext_resource type="Script" path="res://scripts/player/father_pose.gd" id="7_pose"]
+[ext_resource type="Script" path="res://scripts/player/father_animator.gd" id="8_animator"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_reach"]
+radius = 0.45
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.3
+height = 1.72
+
+[node name="Father" type="CharacterBody3D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Model" parent="Visual" instance=ExtResource("2_model")]
+
+[node name="InteractionController" type="Area3D" parent="."]
+script = ExtResource("6_interaction")
+
+[node name="Reach" type="CollisionShape3D" parent="InteractionController"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("SphereShape3D_reach")
+
+[node name="Animator" type="Node" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("8_animator")
+body = NodePath("..")
+
+[node name="Pose" type="Node" parent="." node_paths=PackedStringArray("animator")]
+script = ExtResource("7_pose")
+animator = NodePath("../Animator")

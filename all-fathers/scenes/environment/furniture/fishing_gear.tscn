@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/tackle_box_material.tres" id="1_tackle_box_material"]
+[ext_resource type="Material" path="res://assets/materials/black_plastic_material.tres" id="2_black_plastic_material"]
+[ext_resource type="Material" path="res://assets/materials/bucket_material.tres" id="3_bucket_material"]
+[ext_resource type="Material" path="res://assets/materials/rod_material.tres" id="4_rod_material"]
+[ext_resource type="Material" path="res://assets/materials/cork_material.tres" id="5_cork_material"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("1_tackle_box_material")
+size = Vector3(0.4, 0.2, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("2_black_plastic_material")
+size = Vector3(0.405, 0.012, 0.225)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_black_plastic_material")
+size = Vector3(0.2, 0.02, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("3_bucket_material")
+top_radius = 0.13
+bottom_radius = 0.11
+height = 0.28
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("4_rod_material")
+top_radius = 0.004
+bottom_radius = 0.01
+height = 2.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+material = ExtResource("5_cork_material")
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.3
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(0.7, 0.4, 0.35)
+
+[node name="FishingGear" type="StaticBody3D"]
+
+[node name="TackleBox" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.1, 0.05)
+mesh = SubResource("BoxMesh_1")
+
+[node name="TackleBoxLid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.17, 0.05)
+mesh = SubResource("BoxMesh_2")
+
+[node name="TackleBoxHandle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.22, 0.05)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Bucket" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.14, 0.05)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="Rod" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9781, 0.2079, 0, -0.2079, 0.9781, -0.05, 1.0271, -0.1183)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="RodGrip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9781, 0.2079, 0, -0.2079, 0.9781, -0.05, 0.1956, 0.0584)
+mesh = SubResource("CylinderMesh_6")
+
+[node name="Rod2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9781, 0.2079, 0, -0.2079, 0.9781, 0.08, 1.0271, -0.1183)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="RodGrip2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9781, 0.2079, 0, -0.2079, 0.9781, 0.08, 0.1956, 0.0584)
+mesh = SubResource("CylinderMesh_6")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_7")

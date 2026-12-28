@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_model.gd" id="1_6abdc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish/ikan_sapu_sapu.res" id="2_pbjjg"]
+
+[node name="SapuSapu" type="Node3D" unique_id=1467658223]
+script = ExtResource("1_6abdc")
+idle_tail_frequency = 1.0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1675069182]
+mesh = ExtResource("2_pbjjg")
+
+[node name="Mouth" type="Marker3D" parent="." unique_id=1847314041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.019, 0.145)

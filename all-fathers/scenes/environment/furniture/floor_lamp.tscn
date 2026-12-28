@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/home/floor_lamp.res" id="1_ut1vn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yji5s"]
+size = Vector3(0.3, 1.6, 0.3)
+
+[node name="FloorLamp" type="StaticBody3D" unique_id=1154497857]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1039632591]
+mesh = ExtResource("1_ut1vn")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=105524115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_yji5s")

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_data.gd" id="1_fish_data"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fish/ikan_mujair.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_fish_data")
+id = &"ikan_mujair"
+display_name = "Mozambique Tilapia"
+local_name = "Ikan Mujair"
+description = "Nila's darker, livelier cousin, named after Pak Mudjair who found it in Java. Quick to come for a worm, quick to dart off with it."
+rarity = 0
+difficulty = 0.3
+min_size_cm = 10.0
+max_size_cm = 35.0
+spawn_weight = 60.0
+prefers_deep_water = false
+model_scene = ExtResource("2_model")
+model_length_cm = 25.0
+population = 7
+cruise_speed = 0.4
+burst_speed = 1.9
+acceleration = 1.4
+turn_rate_degrees = 175.0
+tail_beat_frequency = 2.9
+schooling = 0.4
+swim_height = Vector2(0.2, 1.1)
+detection_radius = 4.8
+inspect_time = Vector2(0.8, 2)
+hesitation_chance = 0.4
+max_inspections = 2
+ignore_cooldown = 8.0
+catchable = true
+activity_by_period = PackedFloat32Array(1.2, 1.15, 1, 0.4)
+size_class_limits_cm = PackedFloat32Array(13, 18, 24, 29, 33)
+size_class_weights = PackedFloat32Array(14, 28, 30, 17, 8, 3)
+size_strength_bonus = Vector2(-0.12, 0.16)
+girth_growth = 0.35
+shape_change = 0.8
+weight_a = 0.017
+weight_b = 3.0
+moving_bait_interest = 1.15
+snatch_chance = 0.15
+caution = 60.0
+bait_type_appeal = PackedFloat32Array(9, 2, 4, 0, 5)
+jump_tendency = 0.4
+jump_height = Vector2(0.2, 0.6)
+scientific_name = "Oreochromis mossambicus"
+family = "Cichlid"
+habitat = "Still, warm water and weedy shallows"
+habitat_tags = PackedStringArray("still_water", "shallows", "vegetation")
+preferred_depth = Vector2(0.5, 2.5)
+depth_affinity = 0.4
+fight_style = 4
+fight_stamina = 0.9
+run_frequency = 1.25
+turn_frequency = 1.35
+surge_power = 1.1
+run_speed = 1.1

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_model.gd" id="1_a7ybx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish/ikan_lele.res" id="2_23mc5"]
+
+[node name="Lele" type="Node3D" unique_id=1482046906]
+script = ExtResource("1_a7ybx")
+idle_tail_frequency = 1.6
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=421664038]
+mesh = ExtResource("2_23mc5")
+
+[node name="Mouth" type="Marker3D" parent="." unique_id=541918634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0045, 0.1715)

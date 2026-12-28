@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/screen_display.gdshader" id="1_screen"]
+
+[resource]
+shader = ExtResource("1_screen")
+shader_parameter/screen_size = Vector2(1.18, 0.66)
+shader_parameter/mode = 0
+shader_parameter/brightness = 1.1

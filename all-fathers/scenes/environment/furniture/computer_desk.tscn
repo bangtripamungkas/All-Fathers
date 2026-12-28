@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/prop_material.tres" id="1_prop_material"]
+[ext_resource type="Material" path="res://assets/materials/wood_dark_material.tres" id="2_wood_dark_material"]
+[ext_resource type="Material" path="res://assets/materials/black_plastic_material.tres" id="3_black_plastic_material"]
+[ext_resource type="Material" path="res://assets/materials/tv_screen_material.tres" id="4_tv_screen_material"]
+[ext_resource type="Material" path="res://assets/materials/appliance_white_material.tres" id="5_appliance_white_material"]
+[ext_resource type="Material" path="res://assets/materials/rug_material.tres" id="6_rug_material"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("1_prop_material")
+size = Vector3(1.2, 0.04, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("2_wood_dark_material")
+size = Vector3(0.04, 0.71, 0.56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_wood_dark_material")
+size = Vector3(1.12, 0.35, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("3_black_plastic_material")
+size = Vector3(0.22, 0.015, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("3_black_plastic_material")
+size = Vector3(0.04, 0.2, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("3_black_plastic_material")
+size = Vector3(0.58, 0.36, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("4_tv_screen_material")
+size = Vector3(0.54, 0.31, 0.005)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("5_appliance_white_material")
+size = Vector3(0.44, 0.02, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("6_rug_material")
+size = Vector3(0.22, 0.003, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("3_black_plastic_material")
+size = Vector3(0.06, 0.025, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+material = ExtResource("3_black_plastic_material")
+size = Vector3(0.2, 0.42, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+material = ExtResource("6_rug_material")
+size = Vector3(0.02, 0.02, 0.005)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_13"]
+material = ExtResource("5_appliance_white_material")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.09
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_14"]
+material = ExtResource("2_wood_dark_material")
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.005
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
+size = Vector3(1.2, 0.75, 0.6)
+
+[node name="ComputerDesk" type="StaticBody3D"]
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="SidePanel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.355, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="SidePanel2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.355, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="BackPanel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.27)
+mesh = SubResource("BoxMesh_3")
+
+[node name="MonitorBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.758, -0.15)
+mesh = SubResource("BoxMesh_4")
+
+[node name="MonitorNeck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, -0.17)
+mesh = SubResource("BoxMesh_5")
+
+[node name="MonitorFrame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.15)
+mesh = SubResource("BoxMesh_6")
+
+[node name="MonitorScreen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.1325)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Keyboard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.08)
+mesh = SubResource("BoxMesh_8")
+
+[node name="MousePad" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.7515, 0.08)
+mesh = SubResource("BoxMesh_9")
+
+[node name="Mouse" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.765, 0.08)
+mesh = SubResource("BoxMesh_10")
+
+[node name="PCTower" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.21, -0.05)
+mesh = SubResource("BoxMesh_11")
+
+[node name="PowerLight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.38, 0.1625)
+mesh = SubResource("BoxMesh_12")
+
+[node name="CoffeeMug" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.795, 0)
+mesh = SubResource("CylinderMesh_13")
+
+[node name="Coffee" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.838, 0)
+mesh = SubResource("CylinderMesh_14")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("BoxShape3D_15")

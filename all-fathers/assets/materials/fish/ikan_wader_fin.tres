@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/fish_fin.gdshader" id="1_wx5aw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wx5aw")
+shader_parameter/head_z = 0.04
+shader_parameter/tail_z = -0.04
+shader_parameter/wave_count = 0.95
+shader_parameter/wave_start = 0.4
+shader_parameter/wave_amplitude = 0.1
+shader_parameter/head_yaw = 0.1
+shader_parameter/turn_curve = null
+shader_parameter/pectoral_swing = null
+shader_parameter/fin_ripple = null
+shader_parameter/jaw_drop = 0.001
+shader_parameter/base_color = Color(0.7, 0.66, 0.48, 1)
+shader_parameter/edge_color = Color(0.8, 0.55, 0.3, 1)
+shader_parameter/ray_color = null
+shader_parameter/ray_count = 9.0
+shader_parameter/ray_strength = 0.3
+shader_parameter/stripe_color = null
+shader_parameter/stripe_count = null
+shader_parameter/tail_stripes = null
+shader_parameter/dorsal_spots = null
+shader_parameter/translucency = null
+shader_parameter/edge_raggedness = 0.03
+shader_parameter/roughness_value = null

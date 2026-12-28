@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_data.gd" id="1_fish_data"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fish/ikan_sapu_sapu.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_fish_data")
+id = &"ikan_sapu_sapu"
+display_name = "Sailfin Pleco"
+local_name = "Ikan Sapu-sapu"
+description = "An armoured algae scraper let loose from aquariums, now everywhere. Slow, stubborn and rough as sandpaper. Nobody ever plans to catch one."
+rarity = 0
+difficulty = 0.34
+min_size_cm = 15.0
+max_size_cm = 50.0
+spawn_weight = 16.0
+prefers_deep_water = false
+model_scene = ExtResource("2_model")
+model_length_cm = 34.0
+population = 4
+cruise_speed = 0.16
+burst_speed = 1.3
+acceleration = 0.8
+turn_rate_degrees = 100.0
+tail_beat_frequency = 1.4
+schooling = 0.1
+swim_height = Vector2(0.12, 0.4)
+detection_radius = 2.6
+inspect_time = Vector2(1.5, 3.5)
+hesitation_chance = 0.4
+max_inspections = 2
+ignore_cooldown = 12.0
+catchable = true
+activity_by_period = PackedFloat32Array(0.7, 0.6, 1.1, 1.4)
+size_class_limits_cm = PackedFloat32Array(20, 27, 35, 42, 47)
+size_class_weights = PackedFloat32Array(14, 28, 30, 17, 8, 3)
+size_strength_bonus = Vector2(-0.1, 0.16)
+girth_growth = 0.2
+shape_change = 0.4
+weight_a = 0.0115
+weight_b = 2.95
+moving_bait_interest = 0.4
+snatch_chance = 0.03
+caution = 62.0
+bait_type_appeal = PackedFloat32Array(5, 9, -2, -6, -14)
+jump_tendency = 0.0
+jump_height = Vector2(0.05, 0.15)
+scientific_name = "Pterygoplichthys pardalis"
+family = "Armoured catfish"
+habitat = "Hard and muddy bottoms, still or flowing water"
+habitat_tags = PackedStringArray("still_water", "river", "bottom")
+preferred_depth = Vector2(0.6, 3.5)
+depth_affinity = 0.35
+fight_style = 3
+sulk_length = 1.6
+holding_pull = 1.4
+run_speed = 0.6
+run_length = 0.7
+run_frequency = 0.8
+turn_frequency = 0.7
+fight_stamina = 1.05

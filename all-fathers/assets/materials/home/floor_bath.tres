@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ceramic_tile.gdshader" id="1_wy8fu"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wy8fu")
+shader_parameter/tile_color = Color(0.62, 0.68, 0.72, 1)
+shader_parameter/tile_color_b = Color(0.55, 0.6, 0.65, 1)
+shader_parameter/checker_amount = 0.5
+shader_parameter/grout_color = Color(0.8, 0.82, 0.82, 1)
+shader_parameter/tile_size = 0.2
+shader_parameter/grout_width = 0.02
+shader_parameter/variation = 0.05
+shader_parameter/tile_roughness = 0.25
+shader_parameter/wall_mode = false

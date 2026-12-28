@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FishingLoadout" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/equipment/fishing_loadout.gd" id="1_loadout"]
+[ext_resource type="Resource" path="res://data/equipment/bait_earthworm.tres" id="2_worm"]
+[ext_resource type="Resource" path="res://data/equipment/bait_bread.tres" id="3_bread"]
+[ext_resource type="Resource" path="res://data/equipment/bait_lure.tres" id="4_lure"]
+[ext_resource type="Script" path="res://scripts/fishing/equipment/bait_data.gd" id="5_bait"]
+[ext_resource type="Script" path="res://scripts/fishing/equipment/rod_data.gd" id="6_rod_script"]
+[ext_resource type="Script" path="res://scripts/fishing/equipment/hook_data.gd" id="7_hook_script"]
+[ext_resource type="Resource" path="res://data/equipment/rod_basic.tres" id="8_rod_basic"]
+[ext_resource type="Resource" path="res://data/equipment/rod_flexible.tres" id="9_rod_flexible"]
+[ext_resource type="Resource" path="res://data/equipment/rod_strong.tres" id="10_rod_strong"]
+[ext_resource type="Resource" path="res://data/equipment/hook_small.tres" id="11_hook_small"]
+[ext_resource type="Resource" path="res://data/equipment/hook_medium.tres" id="12_hook_medium"]
+[ext_resource type="Resource" path="res://data/equipment/hook_large.tres" id="13_hook_large"]
+
+[resource]
+script = ExtResource("1_loadout")
+bait = ExtResource("2_worm")
+available_baits = Array[ExtResource("5_bait")]([ExtResource("2_worm"), ExtResource("3_bread"), ExtResource("4_lure")])
+rod = ExtResource("8_rod_basic")
+hook = ExtResource("12_hook_medium")
+available_rods = Array[ExtResource("6_rod_script")]([ExtResource("8_rod_basic"), ExtResource("9_rod_flexible"), ExtResource("10_rod_strong")])
+available_hooks = Array[ExtResource("7_hook_script")]([ExtResource("11_hook_small"), ExtResource("12_hook_medium"), ExtResource("13_hook_large")])

@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/fish_textured_fin.gdshader" id="1_s526f"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish/ikan_sapu_sapu_albedo.png" id="2_t4101"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish/ikan_sapu_sapu_normal.png" id="3_hhe6t"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish/ikan_sapu_sapu_orm.png" id="4_b21v7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_s526f")
+shader_parameter/head_z = 0.17
+shader_parameter/tail_z = -0.17
+shader_parameter/wave_count = 0.7
+shader_parameter/wave_start = 0.5
+shader_parameter/wave_amplitude = 0.075
+shader_parameter/head_yaw = 0.05
+shader_parameter/turn_curve = 0.17
+shader_parameter/pectoral_swing = 0.15
+shader_parameter/fin_ripple = 0.04
+shader_parameter/jaw_drop = 0.0
+shader_parameter/morph_head = null
+shader_parameter/morph_back = null
+shader_parameter/morph_peduncle = null
+shader_parameter/morph_fins = null
+shader_parameter/albedo_texture = ExtResource("2_t4101")
+shader_parameter/normal_texture = ExtResource("3_hhe6t")
+shader_parameter/orm_texture = ExtResource("4_b21v7")
+shader_parameter/tint = null
+shader_parameter/normal_strength = null
+shader_parameter/roughness_scale = null
+shader_parameter/translucency = 0.3

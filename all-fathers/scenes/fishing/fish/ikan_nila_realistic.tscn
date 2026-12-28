@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_model.gd" id="1_model"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish/ikan_nila.res" id="2_mesh"]
+
+[node name="IkanNila" type="Node3D"]
+script = ExtResource("1_model")
+idle_tail_frequency = 1.4
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_mesh")
+
+[node name="Mouth" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.008, 0.148)

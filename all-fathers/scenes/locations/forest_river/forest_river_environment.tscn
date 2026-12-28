@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/location/location_environment.gd" id="1_env"]
+[ext_resource type="Script" path="res://scripts/world/river_banks.gd" id="2_banks"]
+[ext_resource type="Material" path="res://assets/materials/river_water_material.tres" id="3_water"]
+[ext_resource type="Material" path="res://assets/materials/river_bed_material.tres" id="4_bed"]
+[ext_resource type="Material" path="res://assets/materials/river_plant_material.tres" id="5_plant"]
+[ext_resource type="PackedScene" path="res://scenes/environment/lake/tree_broadleaf.tscn" id="6_broadleaf"]
+[ext_resource type="PackedScene" path="res://scenes/environment/lake/tree_palm.tscn" id="7_palm"]
+[ext_resource type="PackedScene" path="res://scenes/environment/lake/bamboo_cluster.tscn" id="8_bamboo"]
+[ext_resource type="PackedScene" path="res://scenes/environment/lake/reed_cluster.tscn" id="9_reeds"]
+[ext_resource type="Material" path="res://assets/materials/rock_material.tres" id="10_rock"]
+[ext_resource type="Material" path="res://assets/materials/bark_material.tres" id="11_bark"]
+[ext_resource type="Material" path="res://assets/materials/bamboo_material.tres" id="12_bamboo"]
+[ext_resource type="Material" path="res://assets/materials/plant_material.tres" id="13_leaf"]
+[ext_resource type="Material" path="res://assets/materials/leaf_dark_material.tres" id="14_dark"]
+[ext_resource type="Material" path="res://assets/materials/mountain_material.tres" id="15_mountain"]
+[ext_resource type="Resource" path="res://data/locations/forest_river_depth.tres" id="16_depth"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_river"]
+material = ExtResource("3_water")
+size = Vector2(124, 50)
+
+[node name="ForestRiverEnvironment" type="Node3D" node_paths=PackedStringArray("angler_spot", "water_surfaces")]
+script = ExtResource("1_env")
+angler_spot = NodePath("AnglerSpot")
+underwater_overrides = {
+"blades_per_clump": 18,
+"branch_count": 8,
+"clear_lane": Vector3(2.4, -24, -1),
+"eelgrass_clumps": 14,
+"eelgrass_material": ExtResource("5_plant"),
+"lakebed_material": ExtResource("4_bed"),
+"pebble_count": 600,
+"rock_count": 46,
+"shaft_count": 12,
+"water_center": Vector3(0, 0, -19),
+"water_size": Vector2(124, 50),
+"weed_count": 70,
+"weed_material": ExtResource("5_plant")
+}
+water_surfaces = [NodePath("RiverWater")]
+obstacles = Array[Vector4]([Vector4(8, -4, 1.3, 0.45), Vector4(-12.5, -2.8, 0.9, 0.25), Vector4(15, -19.5, 1.1, 0.35), Vector4(-17, -21, 1, 0.3)])
+
+[node name="RiverWater" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_river")
+
+[node name="RiverBanks" type="Node3D" parent="."]
+script = ExtResource("2_banks")
+depth_profile = ExtResource("16_depth")
+broadleaf_scene = ExtResource("6_broadleaf")
+palm_scene = ExtResource("7_palm")
+bamboo_scene = ExtResource("8_bamboo")
+reed_scene = ExtResource("9_reeds")
+rock_material = ExtResource("10_rock")
+bark_material = ExtResource("11_bark")
+bamboo_material = ExtResource("12_bamboo")
+leaf_material = ExtResource("13_leaf")
+dark_leaf_material = ExtResource("14_dark")
+mountain_material = ExtResource("15_mountain")
+
+[node name="AnglerSpot" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.12, 2.7)

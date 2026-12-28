@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fish_data.gd" id="1_fish_data"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fish/lapisbaja_purba_realistic.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_fish_data")
+id = &"lapisbaja_purba"
+display_name = "Ancient Armorfish"
+local_name = "Lapisbaja Purba (fictional)"
+description = "A living fossil with a bony armoured head, said to lurk in the deepest part of the lake. Old fishermen don't believe it exists... until now."
+rarity = 4
+difficulty = 0.75
+min_size_cm = 70.0
+max_size_cm = 190.0
+spawn_weight = 12.0
+prefers_deep_water = true
+model_scene = ExtResource("2_model")
+model_length_cm = 155.0
+population = 2
+cruise_speed = 0.38
+burst_speed = 1.9
+acceleration = 0.6
+turn_rate_degrees = 75.0
+tail_beat_frequency = 1.0
+schooling = 0.0
+swim_height = Vector2(0.25, 0.9)
+detection_radius = 5.5
+interest_chance = 0.4
+bite_chance = 0.4
+inspect_time = Vector2(2.5, 5.0)
+hesitation_chance = 0.6
+max_inspections = 2
+ignore_cooldown = 20.0
+catchable = true
+size_class_limits_cm = PackedFloat32Array(90, 110, 135, 155, 172)
+size_class_weights = PackedFloat32Array(10, 22, 30, 22, 11, 5)
+size_strength_bonus = Vector2(-0.15, 0.12)
+girth_growth = 0.25
+activity_by_period = PackedFloat32Array(0.6, 0.5, 1.2, 1.6)
+shape_change = 0.7
+weight_a = 0.0019
+weight_b = 3.2
+moving_bait_interest = 1.4
+snatch_chance = 0.05
+jump_tendency = 0.3
+jump_height = Vector2(0.45, 1.25)
+caution = 78.0
+bait_type_appeal = PackedFloat32Array(4, -8, 4, 10, 8)
+family = "Fictional lobe-fin"
+habitat = "The deepest, darkest water of lakes and river pools"
+habitat_tags = PackedStringArray("deep", "bottom")
+preferred_depth = Vector2(2.5, 6.0)
+depth_affinity = 0.7
+fight_style = 6
